@@ -39,4 +39,25 @@ description: "eEdu কীভাবে বিনামূল্যের HTTPS �
 | সার্টিফিকেট নবায়ন হচ্ছে না | TXT রেকর্ড মুছে ফেলেছেন — ফিরিয়ে আনুন |
 | ডোমেইনে ভুল সাইট | CNAME `app.eedu.bd`-তে তাক করা কি না দেখুন |
 
+---
+
+## স্ট্যাটাসে “Pending Validation” দেখালে
+
+- **Pending DNS** — মালিকানা এখনও যাচাই হয়নি। দেখানো অনুযায়ী `_cf-custom-hostname` TXT (বা CNAME) রেকর্ডটি হুবহু যোগ করুন।
+- **Issuing Certificate** — মালিকানা যাচাই হয়েছে, কিন্তু Cloudflare এখনও এজ সার্টিফিকেট যাচাই/ইস্যু করছে। `_acme-challenge` TXT রেকর্ডটি রেখে কয়েক মিনিট অপেক্ষা করুন।
+
+### ঐচ্ছিক: DCV Delegation
+
+প্রতিবার বদলে যাওয়া `_acme-challenge` TXT মান কপি না করে একটি CNAME দিয়ে
+সার্টিফিকেট যাচাই Cloudflare-এর কাছে ডেলিগেট করতে পারেন:
+
+| Type | Host | Value |
+| --- | --- | --- |
+| **CNAME** | `_acme-challenge` | `<your-domain>.dcv.cloudflare.com` |
+
+রেকর্ডটি রেখে দিন: Cloudflare এটি দিয়ে প্রথম ইস্যু ও পরবর্তী নবায়ন স্বয়ংক্রিয়ভাবে
+সম্পন্ন করে। `_cf-custom-hostname` মালিকানা রেকর্ডটি অবশ্যই লাগবে।
+
+---
+
 পরের গাইড: **[নিজের স্কুল ওয়েবসাইট তৈরি করুন](/bn/docs/website-and-domain/build-your-website)**।
