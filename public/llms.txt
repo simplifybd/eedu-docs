@@ -1,0 +1,78 @@
+# eEdu.bd Help Center
+
+> Official step-by-step documentation for eEdu.bd, the school management platform for schools, colleges, madrasas and coaching centres in Bangladesh. It covers biometric/RFID attendance devices, daily school operations (students, teachers, attendance, exams and results, fees and receipts, payroll, library, transport and hostel), institute websites and custom domains, the student and parent portal, and troubleshooting. Every guide exists in English (/en/docs) and Bengali (/bn/docs).
+
+Product site: https://eedu.bd (pricing: https://eedu.bd/pricing, FAQ: https://eedu.bd/faq). Support: support@eedu.bd, +880 9696-600240.
+
+## Getting started
+
+- [eEdu.bd Help Center](https://docs.eedu.bd/en/docs): Short, visual, step-by-step guides to set up devices, run your school and go live on your own domain.
+- [Live Demo](https://docs.eedu.bd/en/docs/live-demo): Try eEdu with a fully set-up sample school — no sign-up needed. Switch between principal, teacher, parent and student views.
+- [Student & Parent Portal](https://docs.eedu.bd/en/docs/student-and-parent-portal): What students and guardians can do — attendance, timetable, homework, results, online fees and leave.
+
+## Hardware Guide
+
+- [Connect an Attendance Device](https://docs.eedu.bd/en/docs/hardware-guide/device-cloud-config): Connect a fingerprint, face or RFID attendance device that supports eEdu's signed push so every punch arrives automatically.
+- [Fixing Offline & Sync Problems](https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting): Diagnose a device that is offline, not sending punches, or showing the wrong time.
+- [Map Device User IDs to Students & Teachers](https://docs.eedu.bd/en/docs/hardware-guide/user-id-mapping): Make each fingerprint or card match the right person by enrolling the exact eEdu ID on the device.
+
+## School Operations
+
+- [Add & Manage Students](https://docs.eedu.bd/en/docs/school-operations/add-and-manage-students): Add a student, link guardians, enrol them into a classroom, download ID cards, and import or export the register.
+- [Add Teachers & Set Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions): Add staff records, give them a login, and control what each person can see and do.
+- [Plans, Billing & Payments](https://docs.eedu.bd/en/docs/school-operations/billing-and-plans): Check your plan, upgrade or renew with a coupon, top up the wallet, and track invoices and transactions.
+- [Class Routine & Timetable](https://docs.eedu.bd/en/docs/school-operations/class-routine-and-timetable): Create classrooms and subjects, then build the weekly routine that powers period-wise attendance.
+- [Notices, SMS & In-App Chat](https://docs.eedu.bd/en/docs/school-operations/communication-and-notices): Broadcast announcements, send SMS messages, and use in-app chat.
+- [Daily Attendance](https://docs.eedu.bd/en/docs/school-operations/daily-attendance): Mark daily or period-wise attendance, review calendars, export registers, and alert guardians about absences.
+- [Exams, Marks & Results](https://docs.eedu.bd/en/docs/school-operations/exams-marks-and-results): Create exam terms and schedules, enter marks, and publish tabulation sheets, merit lists, seat plans and report cards.
+- [Student Fees & QR Receipts](https://docs.eedu.bd/en/docs/school-operations/fee-collection-and-receipts): Set up fees, collect at the counter or online, and print receipts parents can verify by QR.
+- [Homework & Assignments](https://docs.eedu.bd/en/docs/school-operations/homework-and-assignments): Assign homework to a class, track who submitted, and grade submissions — visible to students and parents.
+- [Institute Email](https://docs.eedu.bd/en/docs/school-operations/institute-email): Send email from your own domain and manage staff mailboxes with 3-tier lifecycle management.
+- [Library & Book Issues](https://docs.eedu.bd/en/docs/school-operations/library-and-book-issues): Manage the book catalog, issue and return books, track fines, and handle reservations.
+- [My Space, Leave & Performance](https://docs.eedu.bd/en/docs/school-operations/my-space-leave-and-performance): What teachers do themselves in My Space, how leave requests are raised and approved, and how staff performance reviews work.
+- [Payroll, Salary & Loans](https://docs.eedu.bd/en/docs/school-operations/payroll-and-salary): Set salary structures, run monthly payroll, generate payslips, and manage advances and loans.
+- [Reports & Analytics](https://docs.eedu.bd/en/docs/school-operations/reports-and-analytics): Track collection rate, outstanding dues and attendance across the institute, and export the numbers you need.
+- [Transport & Hostel](https://docs.eedu.bd/en/docs/school-operations/transport-and-hostel): Set up bus routes, vehicles and drivers, hostel rooms, and subscribe students to either with its monthly fee.
+
+## Troubleshooting
+
+- [Attendance: Logs Won't Sync or Look Wrong](https://docs.eedu.bd/en/docs/troubleshooting/attendance-sync-issues): Fix punches that never arrive, arrive late, or land on the wrong day or person.
+- [Frequently Asked Questions](https://docs.eedu.bd/en/docs/troubleshooting/faq): Short answers to the questions every school office asks about eEdu.
+- [Payments & Receipt Verification](https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues): Check payment status, settle stuck payments, and verify receipts by QR or number.
+
+## Website And Domain
+
+- [Build Your School Website](https://docs.eedu.bd/en/docs/website-and-domain/build-your-website): Pick a template, edit pages, publish notices and admissions, then launch on your own domain.
+- [Connect Your Own Domain](https://docs.eedu.bd/en/docs/website-and-domain/connect-your-domain): Point your domain at eEdu with a CNAME and two TXT records — no static IP or server needed.
+- [Free SSL & Connection Verification](https://docs.eedu.bd/en/docs/website-and-domain/ssl-and-verification): How eEdu issues a free HTTPS certificate and verifies your domain is connected correctly.
+
+## Optional
+
+- [Full text of every English guide](https://docs.eedu.bd/llms-full.txt): all guides in one Markdown file.
+- [উপস্থিতি ডিভাইস যুক্ত করা](https://docs.eedu.bd/bn/docs/hardware-guide/device-cloud-config): eEdu-র স্বাক্ষরযুক্ত push সমর্থন করে এমন ফিঙ্গারপ্রিন্ট, ফেস বা RFID ডিভাইস যুক্ত করুন যাতে প্রতিটি পাঞ্চ স্বয়ংক্রিয়ভাবে আসে।
+- [অফলাইন ও সিঙ্ক সমস্যা সমাধান](https://docs.eedu.bd/bn/docs/hardware-guide/offline-and-sync-troubleshooting): ডিভাইস অফলাইন, পাঞ্চ পাঠাচ্ছে না বা ভুল সময় দেখালে কী করবেন।
+- [ডিভাইস ইউজার আইডি ম্যাপিং](https://docs.eedu.bd/bn/docs/hardware-guide/user-id-mapping): ডিভাইসে eEdu-র সঠিক আইডি এনরোল করে প্রতিটি পাঞ্চ সঠিক মানুষের সাথে যুক্ত করুন।
+- [eEdu.bd হেল্প সেন্টার](https://docs.eedu.bd/bn/docs): ডিভাইস সেটআপ, দৈনন্দিন স্কুল পরিচালনা ও নিজের ডোমেইনে যাওয়ার জন্য ছোট, ভিজ্যুয়াল, ধাপে ধাপে নির্দেশনা।
+- [লাইভ ডেমো](https://docs.eedu.bd/bn/docs/live-demo): সম্পূর্ণ সাজানো একটি নমুনা স্কুল দিয়ে eEdu দেখুন — সাইন-আপ ছাড়াই। অধ্যক্ষ, শিক্ষক, অভিভাবক ও শিক্ষার্থীর ভিউ বদলে দেখুন।
+- [শিক্ষার্থী যুক্ত ও পরিচালনা](https://docs.eedu.bd/bn/docs/school-operations/add-and-manage-students): শিক্ষার্থী যোগ করুন, অভিভাবক যুক্ত করুন, ক্লাসে ভর্তি করুন, ID কার্ড নামান এবং রেজিস্টার ইমপোর্ট/এক্সপোর্ট করুন।
+- [শিক্ষক যুক্ত করা ও অনুমতি নির্ধারণ](https://docs.eedu.bd/bn/docs/school-operations/add-teachers-and-permissions): স্টাফের রেকর্ড যোগ করুন, লগইন দিন এবং প্রত্যেকে কী দেখতে-করতে পারবে তা নিয়ন্ত্রণ করুন।
+- [প্ল্যান, বিলিং ও পেমেন্ট](https://docs.eedu.bd/bn/docs/school-operations/billing-and-plans): আপনার প্ল্যান দেখুন, কুপন দিয়ে আপগ্রেড/নবায়ন করুন, ওয়ালেট টপ-আপ করুন এবং ইনভয়েস ও লেনদেন ট্র্যাক করুন।
+- [ক্লাস রুটিন ও টাইমটেবল](https://docs.eedu.bd/bn/docs/school-operations/class-routine-and-timetable): ক্লাসরুম ও বিষয় তৈরি করে সাপ্তাহিক রুটিন বানান, যা পিরিয়ডভিত্তিক উপস্থিতি চালায়।
+- [নোটিশ, SMS ও ইন-অ্যাপ চ্যাট](https://docs.eedu.bd/bn/docs/school-operations/communication-and-notices): ঘোষণা পাঠান, SMS বার্তা দিন এবং ইন-অ্যাপ চ্যাট ব্যবহার করুন।
+- [দৈনিক উপস্থিতি](https://docs.eedu.bd/bn/docs/school-operations/daily-attendance): দৈনিক বা পিরিয়ডভিত্তিক উপস্থিতি নিন, ক্যালেন্ডার দেখুন, রেজিস্টার এক্সপোর্ট করুন এবং অনুপস্থিতির সতর্কতা পাঠান।
+- [পরীক্ষা, নম্বর ও ফলাফল](https://docs.eedu.bd/bn/docs/school-operations/exams-marks-and-results): পরীক্ষার টার্ম ও সূচি তৈরি, নম্বর এন্ট্রি এবং ট্যাবুলেশন, মেরিট লিস্ট, সিট প্ল্যান ও রিপোর্ট কার্ড প্রকাশ।
+- [শিক্ষার্থীর ফি ও QR রসিদ](https://docs.eedu.bd/bn/docs/school-operations/fee-collection-and-receipts): ফি সেট করুন, কাউন্টারে বা অনলাইনে আদায় করুন এবং QR-যাচাইযোগ্য রসিদ প্রিন্ট করুন।
+- [হোমওয়ার্ক ও অ্যাসাইনমেন্ট](https://docs.eedu.bd/bn/docs/school-operations/homework-and-assignments): ক্লাসে হোমওয়ার্ক দিন, কে জমা দিয়েছে দেখুন এবং নম্বর দিন — শিক্ষার্থী ও অভিভাবক যেভাবে দেখেন।
+- [প্রাতিষ্ঠানিক ইমেইল](https://docs.eedu.bd/bn/docs/school-operations/institute-email): নিজের ডোমেইন থেকে ইমেইল পাঠান এবং স্টাফ মেইলবক্স পরিচালনা করুন।
+- [লাইব্রেরি ও বই ইস্যু](https://docs.eedu.bd/bn/docs/school-operations/library-and-book-issues): বই ক্যাটালগ, ইস্যু/রিটার্ন, জরিমানা ও রিজার্ভেশন পরিচালনা।
+- [মাই স্পেস, ছুটি ও পারফরম্যান্স](https://docs.eedu.bd/bn/docs/school-operations/my-space-leave-and-performance): শিক্ষকরা মাই স্পেসে নিজের যা নিজেই করেন, ছুটির আবেদন কীভাবে যায় ও অনুমোদিত হয়, এবং কর্মদক্ষতা মূল্যায়ন কীভাবে কাজ করে।
+- [পে-রোল, বেতন ও ঋণ](https://docs.eedu.bd/bn/docs/school-operations/payroll-and-salary): বেতন কাঠামো সেট করুন, মাসিক পে-রোল চালান, পে-স্লিপ তৈরি করুন এবং অগ্রিম ও ঋণ সামলান।
+- [রিপোর্ট ও অ্যানালিটিক্স](https://docs.eedu.bd/bn/docs/school-operations/reports-and-analytics): আদায়ের হার, বকেয়া ও উপস্থিতি পুরো প্রতিষ্ঠানজুড়ে ট্র্যাক করুন এবং প্রয়োজনীয় সংখ্যা এক্সপোর্ট করুন।
+- [পরিবহন ও হোস্টেল](https://docs.eedu.bd/bn/docs/school-operations/transport-and-hostel): বাস রুট, গাড়ি, চালক ও হোস্টেলের ঘর তৈরি করুন এবং মাসিক ফি সহ শিক্ষার্থীদের সাবস্ক্রাইব করুন।
+- [শিক্ষার্থী ও অভিভাবক পোর্টাল](https://docs.eedu.bd/bn/docs/student-and-parent-portal): শিক্ষার্থী ও অভিভাবক কী করতে পারেন — উপস্থিতি, রুটিন, হোমওয়ার্ক, ফলাফল, অনলাইন ফি ও ছুটি।
+- [উপস্থিতি: লগ সিঙ্ক হয় না বা ভুল দেখায়](https://docs.eedu.bd/bn/docs/troubleshooting/attendance-sync-issues): পাঞ্চ না আসা, দেরিতে আসা বা ভুল দিন/ব্যক্তিতে পড়ার সমাধান।
+- [সাধারণ প্রশ্নোত্তর](https://docs.eedu.bd/bn/docs/troubleshooting/faq): প্রতিটি স্কুল অফিস যে প্রশ্নগুলো করে, তার সংক্ষিপ্ত উত্তর।
+- [পেমেন্ট ও রসিদ যাচাই](https://docs.eedu.bd/bn/docs/troubleshooting/payment-and-receipt-issues): পেমেন্ট স্ট্যাটাস দেখুন, আটকে থাকা পেমেন্ট মিটান এবং QR বা নম্বর দিয়ে রসিদ যাচাই করুন।
+- [নিজের স্কুল ওয়েবসাইট তৈরি করুন](https://docs.eedu.bd/bn/docs/website-and-domain/build-your-website): টেমপ্লেট বাছুন, পেজ সম্পাদনা করুন, নোটিশ ও ভর্তি প্রকাশ করুন এবং নিজের ডোমেইনে চালু করুন।
+- [নিজের ডোমেইন যুক্ত করুন](https://docs.eedu.bd/bn/docs/website-and-domain/connect-your-domain): একটি CNAME ও দুটি TXT রেকর্ড দিয়ে নিজের ডোমেইনকে eEdu-তে আনুন — স্ট্যাটিক IP বা সার্ভার লাগবে না।
+- [ফ্রি SSL ও সংযোগ যাচাই](https://docs.eedu.bd/bn/docs/website-and-domain/ssl-and-verification): eEdu কীভাবে বিনামূল্যের HTTPS সার্টিফিকেট দেয় ও আপনার ডোমেইন সঠিকভাবে যুক্ত হয়েছে কি না যাচাই করে।

@@ -1,7 +1,13 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import { i18nProvider } from 'fumadocs-ui/i18n';
 import { translations } from '@/lib/i18n';
-import { absoluteUrl, siteConfig } from '@/lib/seo';
+import {
+  absoluteUrl,
+  DOCS_WEBSITE_ID,
+  ORGANIZATION_ID,
+  serializeJsonLd,
+  siteConfig,
+} from '@/lib/seo';
 import { Inter } from 'next/font/google';
 import '../global.css';
 
@@ -12,15 +18,26 @@ const inter = Inter({
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': ORGANIZATION_ID,
   name: siteConfig.name,
-  url: siteConfig.url,
-  logo: absoluteUrl('/images/logo.png'),
+  alternateName: 'Electronic Education Ecosystem',
+  url: 'https://eedu.bd',
+  logo: {
+    '@type': 'ImageObject',
+    url: absoluteUrl('/icon.png'),
+    width: 512,
+    height: 512,
+  },
   image: absoluteUrl(siteConfig.ogImage),
   email: siteConfig.supportEmail,
   telephone: siteConfig.supportPhone,
-  address: 'Bangladesh',
-  addressCountry: 'Bangladesh',
-  addressLocality: 'Dhaka',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '26 A/B, 2nd Colony, Mazar Road, Mirpur-1',
+    addressLocality: 'Dhaka',
+    postalCode: '1216',
+    addressCountry: 'BD',
+  },
   sameAs: [
     siteConfig.social.facebook,
     siteConfig.social.instagram,
@@ -32,9 +49,11 @@ const organizationJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: `${siteConfig.name} Documentation`,
-  url: `${siteConfig.url}/docs`,
+  '@id': DOCS_WEBSITE_ID,
+  name: siteConfig.title,
+  url: siteConfig.url,
   inLanguage: ['en-BD', 'bn-BD'],
+  publisher: { '@id': ORGANIZATION_ID },
 };
 
 export default async function Layout({
@@ -51,11 +70,11 @@ export default async function Layout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
         />
       </head>
       <body

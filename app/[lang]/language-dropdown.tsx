@@ -13,9 +13,6 @@ export function LanguageDropdown({ className }: { className?: string }) {
   const pathname = usePathname();
 
   const current = pathname.split('/')[1];
-  const active =
-    locales.find((item) => item.locale === current)?.name ?? 'English';
-
   return (
     <label className={`relative inline-flex items-center ${className ?? ''}`}>
       <Languages className="pointer-events-none absolute left-2 size-3.5 text-fd-muted-foreground" />

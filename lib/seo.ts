@@ -19,7 +19,7 @@ export const siteConfig = {
   ],
   supportEmail: 'support@eedu.bd',
   supportPhone: '+8809696600240',
-  ogImage: '/images/logo.png',
+  ogImage: '/images/og-image.png',
   twitterHandle: '@eedubdofficial',
   social: {
     facebook: 'https://www.facebook.com/eedubdofficial',
@@ -31,6 +31,20 @@ export const siteConfig = {
 
 export const absoluteUrl = (path = '/') =>
   new URL(path, `${siteConfig.url}/`).toString();
+
+/** The company node lives on the marketing site; docs JSON-LD points at it. */
+export const ORGANIZATION_ID = 'https://eedu.bd/#organization';
+export const DOCS_WEBSITE_ID = `${siteConfig.url}/#website`;
+
+/** Escapes characters that could close the inline <script> tag. */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+}
+
+export const ogLocale = (lang: string) => (lang === 'bn' ? 'bn_BD' : 'en_BD');
 
 export const docsMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -70,7 +84,8 @@ export const docsMetadata: Metadata = {
         url: absoluteUrl(siteConfig.ogImage),
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} preview`,
+        alt: `${siteConfig.name} Help Center`,
+        type: 'image/png',
       },
     ],
   },
