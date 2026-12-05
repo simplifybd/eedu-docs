@@ -34,8 +34,6 @@ export default async function Page({ params }: Props) {
   const markdownUrl = getPageMarkdownUrl(page).url;
   const pageUrl = `${siteUrl}${page.url}`;
 
-  // TechArticle + breadcrumbs let search and answer engines cite a guide as a
-  // how-to from eEdu.bd and show where it sits in the help center.
   const breadcrumbs = [
     { name: lang === 'bn' ? 'হেল্প সেন্টার' : 'Help Center', url: `${siteUrl}/${lang}/docs` },
     ...page.slugs.map((_, i) => {

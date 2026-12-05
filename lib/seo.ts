@@ -32,11 +32,9 @@ export const siteConfig = {
 export const absoluteUrl = (path = '/') =>
   new URL(path, `${siteConfig.url}/`).toString();
 
-/** The company node lives on the marketing site; docs JSON-LD points at it. */
 export const ORGANIZATION_ID = 'https://eedu.bd/#organization';
 export const DOCS_WEBSITE_ID = `${siteConfig.url}/#website`;
 
-/** Escapes characters that could close the inline <script> tag. */
 export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data)
     .replace(/</g, '\\u003c')

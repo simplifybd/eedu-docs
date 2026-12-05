@@ -111,7 +111,6 @@ function buildSearchIndex() {
   return search.export().then((data) => JSON.stringify(data));
 }
 
-/** Last real edit of a page: its git commit date, else the file's mtime. */
 function lastModified(file) {
   try {
     const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], {
@@ -134,11 +133,6 @@ function escapeXml(value) {
     .replace(/"/g, "&quot;");
 }
 
-/**
- * Every page exists in both languages under the same slug, so each entry
- * lists its hreflang siblings; Google uses these to serve the Bengali page to
- * Bengali searchers instead of treating the pair as duplicates.
- */
 function buildSitemap(pages) {
   const bySlug = new Map();
   for (const page of pages) {
@@ -191,7 +185,6 @@ Allow: /
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
 
-/** MDX body as readable Markdown: drops imports and JSX components, keeps prose. */
 function toMarkdown(body) {
   return body
     .replace(/^(import|export) .*$/gm, "")
