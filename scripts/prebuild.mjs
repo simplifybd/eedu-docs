@@ -167,6 +167,7 @@ ${items.join("\n")}
 const robots = `# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
+Disallow: /cdn-cgi/
 
 # AI search and assistant crawlers are welcome; a plain-text summary of the
 # docs for them lives at /llms.txt and /llms-full.txt.
@@ -180,7 +181,9 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
+User-agent: Cloudflare-AI-Search
 Allow: /
+Disallow: /cdn-cgi/
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
