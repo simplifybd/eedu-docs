@@ -1,4 +1,8 @@
-/  /en/docs  302
-/docs  /en/docs  302
-/en  /en/docs  302
-/bn  /bn/docs  302
+/  /en/docs  301
+/docs  /en/docs  301
+/en  /en/docs  301
+/bn  /bn/docs  301
+/en/docs/  /en/docs  301
+/bn/docs/  /bn/docs  301
+/en/docs/*/  /en/docs/:splat  301
+/bn/docs/*/  /bn/docs/:splat  301

@@ -5,6 +5,7 @@ const withMDX = createMDX();
 const config = {
   reactStrictMode: true,
   output: "export",
+  trailingSlash: false,
   experimental: {
     globalNotFound: true,
   },

@@ -8,11 +8,20 @@ import {
   serializeJsonLd,
   siteConfig,
 } from '@/lib/seo';
-import { Inter } from 'next/font/google';
+import { Inter, Noto_Sans_Bengali } from 'next/font/google';
 import '../global.css';
 
 const inter = Inter({
   subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
+
+const notoSansBengali = Noto_Sans_Bengali({
+  subsets: ['bengali', 'latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-noto-bengali',
 });
 
 const organizationJsonLd = {
@@ -66,7 +75,11 @@ export default async function Layout({
   const { lang } = await params;
 
   return (
-    <html lang={lang} className={inter.className} suppressHydrationWarning>
+    <html
+      lang={lang}
+      className={`${inter.variable} ${notoSansBengali.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script
           type="application/ld+json"

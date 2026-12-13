@@ -23,8 +23,9 @@ description: Connect a fingerprint, face or RFID attendance device that supports
 
 3. Click **Save** and **copy the Device Secret Key now** — it is shown only once.
 
-> [!WARNING]
-> The Device Secret Key is the device's password. Keep it in a password manager; rotate it from the same screen if it ever leaks.
+<Callout type="warn" title="Warning">
+The Device Secret Key is the device's password. Keep it in a password manager; rotate it from the same screen if it ever leaks.
+</Callout>
 
 ---
 
@@ -59,8 +60,9 @@ eEdu only accepts punches that are **signed by the device itself** — a securit
 2. Open **`Dashboard → Students → Attendance → Settings`** (Devices section) → **Punch Logs**.
 3. You should see the punch as **Processed** with the right name. The device turns **Active** and its Serial is captured automatically.
 
-> [!NOTE]
-> The video below covers the device-side setup (network, time, user enrolment). For ZKTeco models that only speak the native ADMS/iClock push, arrange the gateway with eEdu support **first** — otherwise the punch never reaches us.
+<Callout type="info" title="Note">
+The video below covers the device-side setup (network, time, user enrolment). For ZKTeco models that only speak the native ADMS/iClock push, arrange the gateway with eEdu support **first** — otherwise the punch never reaches us.
+</Callout>
 
 <YouTube id="vL9vpCT_5-8" title="How to set up a ZKTeco time attendance device" />
 
@@ -81,5 +83,6 @@ Wrong times are the #1 cause of “wrong day” attendance.
 Students are marked **Present** or **Late** by your class timing rules; teacher check-ins feed **overtime** for payroll. If the internet drops, the device buffers and re-sends.
 
 Next: **[Map Device User IDs to Students & Teachers](/en/docs/hardware-guide/user-id-mapping)**.
-> [!TIP]
-> Two habits prevent most support calls: keep the clock NTP-synced, and keep the Device Secret Key in a password manager.
+<Callout type="info" title="Tip">
+Two habits prevent most support calls: keep the clock NTP-synced, and keep the Device Secret Key in a password manager.
+</Callout>

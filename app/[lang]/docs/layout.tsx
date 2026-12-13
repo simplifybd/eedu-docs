@@ -2,6 +2,8 @@ import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 
+const sidebarChrome = { 'data-nosnippet': '' } as React.ComponentProps<'aside'>;
+
 export default async function Layout({
   params,
   children,
@@ -12,7 +14,11 @@ export default async function Layout({
   const { lang } = await params;
 
   return (
-    <DocsLayout tree={source.getPageTree(lang)} {...baseOptions()}>
+    <DocsLayout
+      tree={source.getPageTree(lang)}
+      {...baseOptions()}
+      sidebar={sidebarChrome}
+    >
       {children}
     </DocsLayout>
   );

@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { createI18nSearchAPI } from "fumadocs-core/search/server";
 
@@ -111,82 +110,6 @@ function buildSearchIndex() {
   return search.export().then((data) => JSON.stringify(data));
 }
 
-function lastModified(file) {
-  try {
-    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], {
-      stdio: ["ignore", "pipe", "ignore"],
-    })
-      .toString()
-      .trim();
-    if (date) return date;
-  } catch {
-    // Not a git checkout (e.g. a CI tarball): fall back to the file time.
-  }
-  return statSync(file).mtime.toISOString().slice(0, 10);
-}
-
-function escapeXml(value) {
-  return value
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function buildSitemap(pages) {
-  const bySlug = new Map();
-  for (const page of pages) {
-    if (!bySlug.has(page.slug)) bySlug.set(page.slug, new Map());
-    bySlug.get(page.slug).set(page.lang, page);
-  }
-
-  const items = pages.map((page) => {
-    const siblings = bySlug.get(page.slug);
-    const alternates = [...siblings.values()].map(
-      (alt) =>
-        `    <xhtml:link rel="alternate" hreflang="${alt.lang}" href="${escapeXml(SITE_URL + alt.url)}"/>`,
-    );
-    const fallback = siblings.get("en") ?? page;
-    alternates.push(
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(SITE_URL + fallback.url)}"/>`,
-    );
-    return `  <url>
-    <loc>${escapeXml(SITE_URL + page.url)}</loc>
-    <lastmod>${page.lastmod}</lastmod>
-${alternates.join("\n")}
-  </url>`;
-  });
-
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${items.join("\n")}
-</urlset>
-`;
-}
-
-const robots = `# https://www.robotstxt.org/robotstxt.html
-User-agent: *
-Allow: /
-Disallow: /cdn-cgi/
-
-# AI search and assistant crawlers are welcome; a plain-text summary of the
-# docs for them lives at /llms.txt and /llms-full.txt.
-User-agent: GPTBot
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: ClaudeBot
-User-agent: Claude-SearchBot
-User-agent: Claude-User
-User-agent: PerplexityBot
-User-agent: Perplexity-User
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: Cloudflare-AI-Search
-Allow: /
-Disallow: /cdn-cgi/
-
-Sitemap: ${SITE_URL}/sitemap.xml
-`;
 
 function toMarkdown(body) {
   return body
@@ -275,10 +198,14 @@ const manifest = JSON.stringify(
   2,
 );
 
-const redirects = `/  /en/docs  302
-/docs  /en/docs  302
-/en  /en/docs  302
-/bn  /bn/docs  302
+const redirects = `/  /en/docs  301
+/docs  /en/docs  301
+/en  /en/docs  301
+/bn  /bn/docs  301
+/en/docs/  /en/docs  301
+/bn/docs/  /bn/docs  301
+/en/docs/*/  /en/docs/:splat  301
+/bn/docs/*/  /bn/docs/:splat  301
 `;
 
 // helpers
@@ -307,7 +234,6 @@ function collectPages() {
         title: title ?? (slug.split("/").pop() || ROOT_TITLES[lang]),
         description,
         body,
-        lastmod: lastModified(file),
       });
     }
   }
@@ -321,15 +247,13 @@ async function main() {
   writeFileSync(join(PUBLIC_DIR, "search", "search-index.json"), searchIndex);
 
   const pages = collectPages();
-  writeFileSync(join(PUBLIC_DIR, "robots.txt"), robots);
-  writeFileSync(join(PUBLIC_DIR, "sitemap.xml"), buildSitemap(pages));
   writeFileSync(join(PUBLIC_DIR, "manifest.webmanifest"), manifest);
   writeFileSync(join(PUBLIC_DIR, "_redirects"), redirects);
   writeFileSync(join(PUBLIC_DIR, "llms.txt"), buildLlmsTxt(pages));
   writeFileSync(join(PUBLIC_DIR, "llms-full.txt"), buildLlmsFullTxt(pages));
 
   console.log(
-    `[prebuild] wrote search-index.json (${pages.length} pages), robots.txt, sitemap.xml, llms.txt, llms-full.txt, manifest.webmanifest, _redirects`,
+    `[prebuild] wrote search-index.json (${pages.length} pages), llms.txt, llms-full.txt, manifest.webmanifest, _redirects`,
   );
 }
 

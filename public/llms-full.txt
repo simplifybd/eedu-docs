@@ -28,45 +28,6 @@ Connect a fingerprint, face or RFID attendance device that supports eEdu's signe
 
 3. Click **Save** and **copy the Device Secret Key now** — it is shown only once.
 
-> [!WARNING]
-> The Device Secret Key is the device's password. Keep it in a password manager; rotate it from the same screen if it ever leaks.
-
----
-
-## 2. Point the device at eEdu
-
-Open the device's settings (browser page or LCD menu) and set:
-
-| Device setting | Value |
-| --- | --- |
-| Communication mode | **TCP/IP** |
-| Attendance mode | **Push** (Cloud) |
-| Server address | `api.eedu.bd` · Port `443` |
-| **Push URL** | `https://api.eedu.bd/api/v1/devices/attendance/ingest` |
-| **Device Secret Key** | the key from step 1 |
-| Clock | **Asia/Dhaka (UTC +6)**, NTP on |
-| Offline buffer | **On** |
-
-### Does your device support eEdu?
-
-eEdu only accepts punches that are **signed by the device itself** — a security check the device firmware performs, not something your staff has to configure.
-
-- A device that cannot sign its own requests is **not supported**. Confirm this with your supplier **before you buy**.
-- Device vendors and integrators can request the full technical specification from eEdu.
-
-**ZKTeco / ADMS (iClock) devices:** the vendor's native push format is **not** supported directly, because it cannot sign requests. Such devices need a gateway — contact eEdu support before installation.
-
----
-
-## 3. Test the connection
-
-1. Punch a **known user** on the device.
-2. Open **`Dashboard → Students → Attendance → Settings`** (Devices section) → **Punch Logs**.
-3. You should see the punch as **Processed** with the right name. The device turns **Active** and its Serial is captured automatically.
-
-> [!NOTE]
-> The video below covers the device-side setup (network, time, user enrolment). For ZKTeco models that only speak the native ADMS/iClock push, arrange the gateway with eEdu support **first** — otherwise the punch never reaches us.
-
 ---
 
 ## 4. Set the clock (very important)
@@ -84,8 +45,8 @@ Wrong times are the #1 cause of “wrong day” attendance.
 Students are marked **Present** or **Late** by your class timing rules; teacher check-ins feed **overtime** for payroll. If the internet drops, the device buffers and re-sends.
 
 Next: **[Map Device User IDs to Students & Teachers](https://docs.eedu.bd/en/docs/hardware-guide/user-id-mapping)**.
-> [!TIP]
-> Two habits prevent most support calls: keep the clock NTP-synced, and keep the Device Secret Key in a password manager.
+
+Two habits prevent most support calls: keep the clock NTP-synced, and keep the Device Secret Key in a password manager.
 
 ## Fixing Offline & Sync Problems
 
@@ -115,9 +76,6 @@ On the device, open **COMM / Network** and check it has an IP address.
 | Port | `443` |
 | Secret key | matches eEdu |
 | Request signing | Device sends `x-device-timestamp` (ms) and a valid `x-device-signature` (see the device guide) |
-
-> [!NOTE]
-> Re-check the push URL and secret key in `Dashboard → Students → Attendance → Settings` (Devices section). A single wrong character stops all punches.
 
 ---
 
@@ -195,9 +153,6 @@ Open **Dashboard → Students → Attendance → Settings → Devices** → **Pu
 | **Processed** | Matched and recorded. | None. |
 | **Error: Student / Teacher not recognized on this device** | No eEdu person has this ID. | Check the ID on the device against eEdu. |
 | **Error: Student not enrolled in any active class** | The person exists but is not in an active class. | Add the student to a class. |
-
-> [!TIP]
-> If a punch shows "not recognized", the most common cause is a missing or dropped leading zero. Compare the device ID with the eEdu ID character by character.
 
 Next: **[Fixing Offline & Sync Problems](https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting)**.
 
@@ -285,8 +240,7 @@ The student register is the source of truth for attendance, fees, exams and both
 
 **Save changes** creates the record.
 
-> [!TIP]
-> Entering a **phone number for the student or guardian automatically creates a login account** for that person's portal. Leave it blank only if you do not want them to log in yet.
+Entering a **phone number for the student or guardian automatically creates a login account** for that person's portal. Leave it blank only if you do not want them to log in yet.
 
 ---
 
@@ -323,8 +277,7 @@ Guardians can be edited later from the student's profile → **Guardians** tab (
 2. To move a student between classrooms mid-year, select the row → **Transfer student** and choose the new class. Past records stay with the original class.
 3. **Import spreadsheet** / **Export CSV** handle the whole batch.
 
-> [!NOTE]
-> Attendance, exam marks and fees are all attached to the **enrollment**, not just the student. A student with no enrollment shows up nowhere in the daily register.
+Attendance, exam marks and fees are all attached to the **enrollment**, not just the student. A student with no enrollment shows up nowhere in the daily register.
 
 ---
 
@@ -416,8 +369,7 @@ To grant: open the teacher → **Invite / Dashboard access** → choose a role �
 
 Tick features (**Attendance, Fees, Results, Students, Reports**…), optionally limit a teacher to **specific classrooms**, and save.
 
-> [!TIP]
-> Start new teachers on **Read**. Most need only: Attendance, Results, Homework and their own Leave.
+Start new teachers on **Read**. Most need only: Attendance, Results, Homework and their own Leave.
 
 ---
 
@@ -441,8 +393,7 @@ Check your plan, upgrade or renew with a coupon, top up the wallet, and track in
 
 Everything about money your institute pays eEdu lives under **`Dashboard → Billing`**: Wallet, Transactions, Invoices, My plan, Referrals and Payment Gateway.
 
-> [!NOTE]
-> **Wallet, Transactions and My plan are owner-only.** Regular staff members will not see them — ask the workspace owner if a change is needed.
+**Wallet, Transactions and My plan are owner-only.** Regular staff members will not see them — ask the workspace owner if a change is needed.
 
 ---
 
@@ -463,8 +414,7 @@ Two features are paid-tier only: **SMS credits** and a **custom domain**. Everyt
 
 Members who are not the owner see **Contact your workspace admin to upgrade the plan** instead of the payment options.
 
-> [!TIP]
-> The sidebar **Renew** button is the fastest path when a plan has simply expired.
+The sidebar **Renew** button is the fastest path when a plan has simply expired.
 
 ---
 
@@ -542,8 +492,7 @@ The routine drives **period-wise attendance**, teacher schedules and the public 
 | **Practical** | if applicable |
 | **Viva** | if applicable |
 
-> [!TIP]
-> Match these to your board handbook — they drive grading and the printed marksheet.
+Match these to your board handbook — they drive grading and the printed marksheet.
 
 ---
 
@@ -634,8 +583,7 @@ It appears under **Notices / Announcements** in the student and parent portals. 
 2. Compose a message, choose recipients (class or all), send.
 3. Track **delivery status**, orders and logs.
 
-> [!WARNING]
-> Attendance and absence alerts also draw from the same credit — recharge before exam season.
+Attendance and absence alerts also draw from the same credit — recharge before exam season.
 
 ---
 
@@ -685,8 +633,7 @@ Assign each classroom the right **shift** if you use them.
 3. Tap **Mark all present**, then change only the exceptions: **Present / Late / Absent / Leave**.
 4. Save.
 
-> [!TIP]
-> With devices installed, punches fill the register for you — you only correct exceptions (forgot to punch, approved leave).
+With devices installed, punches fill the register for you — you only correct exceptions (forgot to punch, approved leave).
 
 ---
 
@@ -704,8 +651,7 @@ From the same screen:
 
 `Dashboard → Students → Absence Alerts` → **Send Alert** → pick the **student**, choose the **channel** (SMS / in-app), type the message and send. Every alert is logged below with its delivery status, so you can see who was told and when.
 
-> [!WARNING]
-> Alerts use your institute's SMS credit — check the sender ID and balance first.
+Alerts use your institute's SMS credit — check the sender ID and balance first.
 
 ---
 
@@ -739,8 +685,7 @@ Create exam terms and schedules, enter marks, and publish tabulation sheets, mer
 2. Pick the term and classroom → the student roster appears with each subject's components (CQ / MCQ / Practical / Viva).
 3. Enter marks (or **import** from a spreadsheet), leaving a component blank marks it “missing”.
 
-> [!TIP]
-> Pass marks and totals come from the subject setup — fix those in [Subjects](https://docs.eedu.bd/en/docs/school-operations/class-routine-and-timetable) before marks entry.
+Pass marks and totals come from the subject setup — fix those in [Subjects](https://docs.eedu.bd/en/docs/school-operations/class-routine-and-timetable) before marks entry.
 
 ---
 
@@ -764,8 +709,7 @@ The seat plan is generated automatically from the exam routine:
 2. `Dashboard → Students → Exam Suite` → pick the **exam term** and **classroom** → open the **Seat Plan** tab.
 3. Seats are filled in roll order (default 10 per row). Download the PDF for printing.
 
-> [!TIP]
-> Set the room and invigilator on the exam schedule first — the seat plan header uses them.
+Set the room and invigilator on the exam schedule first — the seat plan header uses them.
 
 ---
 
@@ -1167,8 +1111,7 @@ Teachers do not need admin access for their own records. **My Space** is their s
 | **Classes / Students / Homework / Exam Duties** | What they teach and what they have set           |
 | **Performance**                                 | Their approved review, read-only                 |
 
-> [!NOTE]
-> Use the **tabs on this page**. A teacher with no linked teacher profile sees _No teacher profile_ — an admin must link the account first in [Add Teachers & Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions).
+Use the **tabs on this page**. A teacher with no linked teacher profile sees _No teacher profile_ — an admin must link the account first in [Add Teachers & Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions).
 
 ---
 
@@ -1260,8 +1203,7 @@ Save, then repeat (or bulk-apply by designation).
 3. Adjust any line (bonus, fine, advance recovery).
 4. Click **Pay** (single or **Bulk Pay**).
 
-> [!WARNING]
-> Payroll is a money action. Double-check the month and adjustments before **Bulk Pay**.
+Payroll is a money action. Double-check the month and adjustments before **Bulk Pay**.
 
 ---
 
@@ -1493,8 +1435,7 @@ A guardian follows **one or more children** from a single login. Use the **child
 3. Complete payment on the gateway page.
 4. The fee turns **Paid** and a **QR receipt** is created automatically.
 
-> [!TIP]
-> If a payment is interrupted, don't pay twice — check **Payment History** after a few minutes. See [payment issues](https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues).
+If a payment is interrupted, don't pay twice — check **Payment History** after a few minutes. See [payment issues](https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues).
 
 ---
 
@@ -1568,8 +1509,7 @@ The device user ID doesn't match anyone: note the ID, compare with the student's
 
 Check push mode, server `api.eedu.bd` / port 443, the secret key, whether the device supports [eEdu's signed push](https://docs.eedu.bd/en/docs/hardware-guide/device-cloud-config), internet, and the clock (institute time zone, `Asia/Dhaka`).
 
-> [!NOTE]
-> Requests rejected with a wrong key, a bad signature or a malformed time are **not stored**, so they never appear in Punch Logs. If the device shows nothing here, check the device's own push/error log.
+Requests rejected with a wrong key, a bad signature or a malformed time are **not stored**, so they never appear in Punch Logs. If the device shows nothing here, check the device's own push/error log.
 
 Full walkthrough: [Device offline & sync](https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting). After the network returns, wait a few minutes — the device buffers and re-sends.
 
@@ -1712,20 +1652,6 @@ Usually normal and self-resolving:
 2. If the browser closed mid-payment, click **Check / Verify Payment** beside the pending row — eEdu asks the gateway and settles it.
 3. Still pending after a few minutes? Some banks are slow — retry in 5–10 minutes.
 
-> [!WARNING]
-> Never manually mark a payment "paid" while it shows **Pending** — when the gateway reply arrives you could collect the fee twice.
-
----
-
-## 3. Verify a payment or receipt
-
-**By reference:** search **Payment History** for the reference/tracking number from the parent's screenshot; confirm **Completed**, correct student and amount.
-
-**By QR (no login needed):** scan the receipt QR with a phone camera → the public page shows receipt number, amount, date, institute and student, with **Verified**. An altered receipt shows **“signature invalid — this receipt may be forged”**.
-
-> [!TIP]
-> Accept a QR-scanned **Verified** result as proof — it comes from the same server as your ledger. An app screenshot is not proof.
-
 ---
 
 ## 4. Reprint a receipt
@@ -1777,33 +1703,6 @@ Every institute has a public site at `yourschool.eedu.bd`. You build it from **`
 2. Drag in **blocks** (headline, text, image, notice list, admission form) and edit inline.
 3. **Preview** on desktop and mobile, then **Publish**.
 
-> [!TIP]
-> Build while unpublished, then flip the site live when it's ready.
-
----
-
-## 3. Turn on live sections
-
-These pull real data instead of static text:
-
-| Section | Source |
-| --- | --- |
-| **Notice Board / Announcements** | content you publish |
-| **Exam Results** | published results (searchable, captcha-protected) |
-| **Class / Exam Routine** | published routines (PDF) |
-| **Our Faculty** | teachers marked “Show on website” |
-| **Gallery** | your media library |
-| **Online Admission** | your admission form |
-
-> [!NOTE]
-> Only **published** content appears publicly — drafts stay private.
-
----
-
-## 4. Online admission
-
-Add the **Admission** section and design its fields. Applicants submit from your public site and get a receipt; you review and update their status in the dashboard.
-
 ---
 
 ## 5. Put it on your domain
@@ -1831,51 +1730,7 @@ Point your domain at eEdu with a CNAME and two TXT records — no static IP or s
 
 Your site already runs at `yourschool.eedu.bd`. This guide puts it on **your own domain**, e.g. `www.dhakamodel.edu.bd`.
 
-> [!NOTE]
-> Custom domains are a paid (Pro) feature. If you don't see the **Domain** menu, ask your eEdu account manager to enable it.
-
-**You need:** an owner/admin login and access to your domain registrar (GoDaddy, Namecheap, Hostinger, a .bd registrar…).
-
----
-
-## 1. Add the domain in eEdu
-
-`Dashboard → Website → Domain` → **Add Domain** → enter the full domain → Save.
-
-eEdu shows a **DNS setup table**. Keep it open — you'll copy the values.
-
----
-
-## 2. Add the DNS records at your registrar
-
-Open your registrar's **DNS / Manage DNS** page and add exactly what eEdu shows:
-
-| Type | Host | Value |
-| --- | --- | --- |
-| **CNAME** | `www` | `app.eedu.bd` |
-| **TXT** | `_cf-custom-hostname` | the long value from eEdu |
-| **TXT** | `_acme-challenge` | the second value from eEdu |
-
-- For a **root domain** (no `www`), add a **redirect** to `www` (registrars don't allow CNAME at root).
-- **TTL:** leave default, or 300s.
-- Copy TXT values **exactly** — one extra space blocks verification.
-
----
-
-## 3. Wait, then verify
-
-1. Wait **15–60 minutes** for DNS to spread.
-2. Back in **`Dashboard → Website → Domain`**, click **Verify**.
-3. Status becomes **Active / Verified**. eEdu also re-checks automatically every hour.
-
----
-
-## 4. Open your new address
-
-Visit `https://www.yourdomain` (hard-refresh if you see the old page). Your eEdu subdomain keeps working too.
-
-> [!NOTE]
-> Don't delete the TXT records after launch — they renew your free SSL certificate automatically.
+Don't delete the TXT records after launch — they renew your free SSL certificate automatically.
 
 Next: **[Free SSL & Connection Verification](https://docs.eedu.bd/en/docs/website-and-domain/ssl-and-verification)**.
 
