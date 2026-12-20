@@ -15,7 +15,7 @@ description: Check payment status, settle stuck payments, and verify receipts by
 | --- | --- |
 | **Completed / Paid** | Money confirmed; fees updated, receipt issued |
 | **Pending** | Started, gateway hasn't confirmed yet |
-| **Failed / Cancelled** | Rejected — nothing recorded |
+| **Failed / Cancelled** | Rejected; nothing recorded |
 | **Partially Paid** | Some covered; balance still due |
 
 ---
@@ -25,11 +25,11 @@ description: Check payment status, settle stuck payments, and verify receipts by
 Usually normal and self-resolving:
 
 1. eEdu marks it **Completed** once the gateway confirms.
-2. If the browser closed mid-payment, click **Check / Verify Payment** beside the pending row — eEdu asks the gateway and settles it.
-3. Still pending after a few minutes? Some banks are slow — retry in 5–10 minutes.
+2. If the browser closed mid-payment, click **Check / Verify Payment** beside the pending row. eEdu asks the gateway and settles it.
+3. Still pending after a few minutes? Some banks are slow, so retry in 5–10 minutes.
 
 <Callout type="warn" title="Warning">
-Never manually mark a payment "paid" while it shows **Pending** — when the gateway reply arrives you could collect the fee twice.
+Never manually mark a payment "paid" while it shows **Pending**. When the gateway reply arrives, you could collect the fee twice.
 </Callout>
 
 ---
@@ -41,7 +41,7 @@ Never manually mark a payment "paid" while it shows **Pending** — when the gat
 **By QR (no login needed):** scan the receipt QR with a phone camera → the public page shows receipt number, amount, date, institute and student, with **Verified**. An altered receipt shows **“signature invalid — this receipt may be forged”**.
 
 <Callout type="info" title="Tip">
-Accept a QR-scanned **Verified** result as proof — it comes from the same server as your ledger. An app screenshot is not proof.
+Accept a QR-scanned **Verified** result as proof, because it comes from the same server as your ledger. An app screenshot is not proof.
 </Callout>
 
 <YouTube id="HMNT2DiQJLI" title="How to use bKash merchant payment" />
@@ -57,7 +57,7 @@ Accept a QR-scanned **Verified** result as proof — it comes from the same serv
 ## 5. Fix mistakes
 
 - **Wrong amount:** **Void** the payment, then collect again. Balances return to normal.
-- **Voiding** is recorded in the audit log — never delete, so totals stay explainable.
+- **Voiding** is recorded in the audit log. Never delete a payment, so totals stay explainable.
 - **Partial then full:** partially-paid bills stay open until the next payment finishes them.
 
 ---

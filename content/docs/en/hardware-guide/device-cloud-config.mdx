@@ -21,7 +21,7 @@ description: Connect a fingerprint, face or RFID attendance device that supports
 | **Location** | e.g. `Main gate` |
 | **Target group** | Students, Teachers, or both |
 
-3. Click **Save** and **copy the Device Secret Key now** — it is shown only once.
+3. Click **Save** and **copy the Device Secret Key now**. It is shown only once.
 
 <Callout type="warn" title="Warning">
 The Device Secret Key is the device's password. Keep it in a password manager; rotate it from the same screen if it ever leaks.
@@ -45,12 +45,12 @@ Open the device's settings (browser page or LCD menu) and set:
 
 ### Does your device support eEdu?
 
-eEdu only accepts punches that are **signed by the device itself** — a security check the device firmware performs, not something your staff has to configure.
+eEdu only accepts punches that are **signed by the device itself**. The device firmware does the signing, so your staff has nothing to configure.
 
 - A device that cannot sign its own requests is **not supported**. Confirm this with your supplier **before you buy**.
 - Device vendors and integrators can request the full technical specification from eEdu.
 
-**ZKTeco / ADMS (iClock) devices:** the vendor's native push format is **not** supported directly, because it cannot sign requests. Such devices need a gateway — contact eEdu support before installation.
+**ZKTeco / ADMS (iClock) devices:** the vendor's native push format is **not** supported directly, because it cannot sign requests. Such devices need a gateway. Contact eEdu support before installation.
 
 ---
 
@@ -61,7 +61,7 @@ eEdu only accepts punches that are **signed by the device itself** — a securit
 3. You should see the punch as **Processed** with the right name. The device turns **Active** and its Serial is captured automatically.
 
 <Callout type="info" title="Note">
-The video below covers the device-side setup (network, time, user enrolment). For ZKTeco models that only speak the native ADMS/iClock push, arrange the gateway with eEdu support **first** — otherwise the punch never reaches us.
+The video below covers the device-side setup (network, time, user enrolment). For ZKTeco models that only speak the native ADMS/iClock push, arrange the gateway with eEdu support **first**, otherwise the punch never reaches us.
 </Callout>
 
 <YouTube id="vL9vpCT_5-8" title="How to set up a ZKTeco time attendance device" />
@@ -82,7 +82,8 @@ Wrong times are the #1 cause of “wrong day” attendance.
 
 Students are marked **Present** or **Late** by your class timing rules; teacher check-ins feed **overtime** for payroll. If the internet drops, the device buffers and re-sends.
 
-Next: **[Map Device User IDs to Students & Teachers](/en/docs/hardware-guide/user-id-mapping)**.
 <Callout type="info" title="Tip">
 Two habits prevent most support calls: keep the clock NTP-synced, and keep the Device Secret Key in a password manager.
 </Callout>
+
+Next: **[Map Device User IDs to Students & Teachers](/en/docs/hardware-guide/user-id-mapping)**.

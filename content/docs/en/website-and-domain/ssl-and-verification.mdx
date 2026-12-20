@@ -34,17 +34,17 @@ When you connect a custom domain, eEdu issues a **free SSL certificate** automat
 | Status stuck on **Pending** | Re-check the records are copied exactly; DNS may still be spreading |
 | Site opens but no padlock | Wait for issuance, or re-run **Verify** |
 | TXT values keep failing | Remove trailing spaces; ensure you used the correct Host |
-| Certificate not renewing | You deleted the TXT records — restore them |
+| Certificate not renewing | The TXT records were deleted. Restore them |
 | Wrong site on the domain | Confirm the CNAME points to `app.eedu.bd` |
 
 ---
 
 ## If the status says “Pending Validation”
 
-- **Pending DNS** — ownership is not verified yet. Add the `_cf-custom-hostname` TXT (or CNAME) record exactly as shown.
-- **Issuing Certificate** — ownership is verified, but Cloudflare is still validating/issuing the edge certificate. Keep the `_acme-challenge` TXT record in place and wait a few minutes.
+- **Pending DNS**: ownership is not verified yet. Add the `_cf-custom-hostname` TXT (or CNAME) record exactly as shown.
+- **Issuing Certificate**: ownership is verified, but Cloudflare is still validating/issuing the edge certificate. Keep the `_acme-challenge` TXT record in place and wait a few minutes.
 
-### Optional: DCV Delegation
+### Optional: DCV delegation
 
 Instead of copying the rotating `_acme-challenge` TXT value, you can delegate
 certificate validation to Cloudflare with a single CNAME:

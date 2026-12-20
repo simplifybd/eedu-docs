@@ -5,7 +5,7 @@ description: Fix punches that never arrive, arrive late, or land on the wrong da
 
 <Figure src="/images/docs/biometric-devices.webp" alt="Device to eEdu network path" priority />
 
-"Punched but shows absent" — follow the sections in order.
+If someone punched but shows absent, follow the sections in order.
 
 ---
 
@@ -23,9 +23,9 @@ description: Fix punches that never arrive, arrive late, or land on the wrong da
 
 ## 2. Punch arrived but the register looks wrong
 
-- **Check the view** — right **classroom**, **shift** and **date**? The register only counts the class's day.
-- **"Late", not "Present"** — a punch after the late cut-off (`Attendance → Settings`) is still attendance.
-- **Today isn't final** — the automatic absent-check never marks today early.
+- **Check the view.** Is it the right **classroom**, **shift** and **date**? The register only counts the class's day.
+- **"Late", not "Present".** A punch after the late cut-off (`Attendance → Settings`) still counts as attendance.
+- **Today isn't final.** The automatic absent-check never marks today early.
 
 ---
 
@@ -51,13 +51,13 @@ Check push mode, server `api.eedu.bd` / port 443, the secret key, whether the de
 Requests rejected with a wrong key, a bad signature or a malformed time are **not stored**, so they never appear in Punch Logs. If the device shows nothing here, check the device's own push/error log.
 </Callout>
 
-Full walkthrough: [Device offline & sync](/en/docs/hardware-guide/offline-and-sync-troubleshooting). After the network returns, wait a few minutes — the device buffers and re-sends.
+Full walkthrough: [Device offline & sync](/en/docs/hardware-guide/offline-and-sync-troubleshooting). After the network returns, wait a few minutes. The device buffers and re-sends.
 
 ---
 
 ## 6. Repair a past day
 
-Open that day's register and mark individuals (within the back-date limit, usually 7 days). You can't mark a future date. Don't mark *today* as a repair — a later correct punch upgrades it automatically.
+Open that day's register and mark individuals (within the back-date limit, usually 7 days). You can't mark a future date. Don't mark *today* as a repair, because a later correct punch upgrades it automatically.
 
 ---
 
@@ -65,7 +65,7 @@ Open that day's register and mark individuals (within the back-date limit, usual
 
 | Symptom | Do first |
 | --- | --- |
-| Nothing in Punch Logs | [Device offline & sync](/en/docs/hardware-guide/offline-and-sync-troubleshooting) — network, push mode, key, clock |
+| Nothing in Punch Logs | [Device offline & sync](/en/docs/hardware-guide/offline-and-sync-troubleshooting): network, push mode, key, clock |
 | Punch here, register empty | Wrong class/shift/date |
 | "Late" not "Present" | Late-cutoff settings |
 | Error status | User ID mapping |

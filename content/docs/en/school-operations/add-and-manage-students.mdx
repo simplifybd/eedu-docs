@@ -5,7 +5,7 @@ description: Add a student, link guardians, enrol them into a classroom, downloa
 
 <Figure src="/images/docs/add-manage-students.webp" alt="Students working together in a classroom" priority />
 
-The student register is the source of truth for attendance, fees, exams and both portals. Add each student once, correctly — everything else reads from this record.
+The student register is the source of truth for attendance, fees, exams and both portals. Add each student once and get it right, because everything else reads from this record.
 
 ---
 
@@ -16,7 +16,7 @@ The student register is the source of truth for attendance, fees, exams and both
 | Section | What to enter |
 | --- | --- |
 | **Basic information** | Full name, gender, blood group, date of birth; NID and photo if you have them |
-| **Guardian / Parent information** | At least one guardian — see step 2 |
+| **Guardian / Parent information** | At least one guardian (see step 2) |
 | **Address & additional details** | Division / District / Upazila, address, previous school, transfer certificate number |
 | **Emergency contact** | Name, phone, relation |
 | **Additional notes** | Free text, up to 500 characters |
@@ -35,7 +35,7 @@ Entering a **phone number for the student or guardian automatically creates a lo
 A student needs **at least one guardian**. On the form, use **Add guardian** for extra guardians (both parents, or a guardian and a grandparent).
 
 - Fill **Name**, **Phone** and **Relation**.
-- Tick **Primary guardian** on the one person the school deals with — only one can be primary.
+- Tick **Primary guardian** on the one person the school deals with. Only one guardian can be primary.
 - **Guardian phone** is what creates the parent login, so use the number the family actually answers.
 
 Guardians can be edited later from the student's profile → **Guardians** tab (**Add guardian** / **Edit** / **Remove**).
@@ -51,7 +51,7 @@ Guardians can be edited later from the student's profile → **Guardians** tab (
 - Select rows for bulk **Edit / Delete / Archive / Restore**.
 - Each row's menu gives **View profile**, **Edit student**, **Send SMS**, **Archive**.
 
-**Archive** hides a student without destroying history — prefer it over Delete. **Delete** is only offered where it is safe.
+**Archive** hides a student without destroying history, so prefer it over Delete. **Delete** is only offered where it is safe.
 
 ---
 
@@ -80,7 +80,7 @@ Open any student (`Dashboard → Students → Students` → **View profile**). T
 
 Tabs: **Personal**, **Academic**, **Fees**, **Attendance**, **Guardians**, **Health**.
 
-The **Health** tab stores checkups, vaccinations, medication, allergies and injuries with a severity level — useful for staff on trips or during an emergency.
+The **Health** tab stores checkups, vaccinations, medication, allergies and injuries with a severity level, which helps staff on trips or during an emergency.
 
 ---
 
@@ -90,8 +90,8 @@ Most list screens in eEdu share the same flow, so learning it once covers studen
 
 1. Click **Import CSV** / **Import spreadsheet**.
 2. **Download template**, fill it in, then **Upload a spreadsheet** (Excel or CSV).
-3. **Column mapping** — match your columns to eEdu fields (or **Ignore this column**).
-4. Check the counts — *rows detected*, *valid*, *need attention* — preview, then confirm.
+3. **Column mapping**: match your columns to eEdu fields (or **Ignore this column**).
+4. Check the counts (*rows detected*, *valid*, *need attention*), preview, then confirm.
 5. If anything fails, **Download error report** lists the row and the reason.
 
 **Export CSV** (or **Export → Excel**) exists on the same toolbars for backups and offline analysis.
@@ -101,9 +101,9 @@ Most list screens in eEdu share the same flow, so learning it once covers studen
 | Problem | Fix |
 | --- | --- |
 | Save refused | Fill the starred fields, especially a guardian |
-| Student missing from a class | They have no **enrollment** — do step 4 |
-| Guardian can't log in | The guardian phone must be unique — check it |
-| Wrong class on old records | That is expected — transfers keep history in place |
+| Student missing from a class | They have no **enrollment**. Do step 4 |
+| Guardian can't log in | Check that the guardian phone is unique |
+| Wrong class on old records | Expected. Transfers leave old records with the original class |
 | Import fails at confirm | Fix the rows in the error report and re-upload |
 
 Next: **[Class Routine & Timetable](/en/docs/school-operations/class-routine-and-timetable)**.

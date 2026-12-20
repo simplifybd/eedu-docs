@@ -79,7 +79,7 @@ Each mailbox row has extra actions:
 
 ## 5. Aliases
 
-`Aliases` section (below the mailbox table) — extra addresses that deliver to existing mailboxes:
+The `Aliases` section (below the mailbox table) holds extra addresses that deliver to existing mailboxes:
 
 | Field | Example |
 | ----- | ------- |
@@ -93,7 +93,7 @@ Use aliases for departmental addresses (`admissions@`, `accounts@`) without crea
 
 ## 6. Forwarders
 
-`Forwarders` section — automatically forward all mail from a mailbox to another address (e.g. `principal@example.edu.bd` → the principal's personal inbox). One forwarder per mailbox; delete it to change the destination.
+The `Forwarders` section forwards all mail from a mailbox to another address (e.g. `principal@example.edu.bd` → the principal's personal inbox). One forwarder per mailbox; delete it to change the destination.
 
 ---
 
@@ -110,22 +110,22 @@ Use aliases for departmental addresses (`admissions@`, `accounts@`) without crea
 
 ---
 
-## 8. Plan limits & Dynamic add-ons
+## 8. Plan limits & add-ons
 
 | Plan | Mailboxes | Domain storage | Extra mailbox seats | Extra storage |
 | ---- | --------- | -------------- | ------------------- | ------------- |
 | **Free** | — (feature locked) | — | Not available | Not available |
-| **Pro** | per plan quota (e.g. 100) | per plan quota (e.g. 10 GB) | `emailExtraMailboxPrice` per seat | `emailExtraStorageGbPrice` per GB |
+| **Pro** | per plan quota (e.g. 100) | per plan quota (e.g. 10 GB) | per-seat price set by your plan | per-GB price set by your plan |
 
-**Dynamic Plan Engine**: Unit prices live on the `SubscriptionPlan` model and are never hardcoded in app code. Admins can purchase extra mailbox seats or extra storage GB from the **Admin → Email → Add-ons** page. Credits are stored in the `InstituteEmailCredit` table and immediately push updated limits to the mail platform.
+Add-on prices come from your plan. Admins can buy extra mailbox seats or extra storage (per GB) from **Admin → Email → Add-ons**, and the new limits reach the mail platform immediately.
 
 <Callout type="info">
-  When add-ons are purchased, the domain quota on the mail platform is automatically synchronized — no manual re-provisioning needed.
+  When add-ons are purchased, the domain quota on the mail platform updates automatically. No manual re-provisioning is needed.
 </Callout>
 
 ---
 
-## 9. 3‑Tier Lifecycle State
+## 9. Lifecycle states
 
 | State | When it happens | Login / Sending | Receiving |
 | ----- | --------------- | --------------- | --------- |
@@ -142,7 +142,7 @@ The lifecycle job runs periodically and demotes the service state based on billi
 These actions appear in the domain actions menu per domain in **Dashboard → Admin → Email Control**.
 
 <Callout type="warn">
-  Grace period extensions are additive — the new expiry is `graceEndsAt` + added days. A manual FORCE_SUSPENDED override stays in effect until cleared.
+  Grace period extensions are additive: the new expiry is `graceEndsAt` + added days. A manual FORCE_SUSPENDED override stays in effect until cleared.
 </Callout>
 
 ---
@@ -151,11 +151,11 @@ These actions appear in the domain actions menu per domain in **Dashboard → Ad
 
 | Symptom | What to check |
 | -------- | ------------ |
-| Status stays **PENDING DNS** | One or more of MX/SPF/DKIM/DMARC is missing or still propagating — click **Verify DNS** again |
-| Domain shows **ACTIVE** but can't send | Service may be in **GRACE** — check **Dashboard → Communication → Email** for the service banner |
+| Status stays **PENDING DNS** | One or more of MX/SPF/DKIM/DMARC is missing or still propagating. Click **Verify DNS** again |
+| Domain shows **ACTIVE** but can't send | Service may be in **GRACE**. Check **Dashboard → Communication → Email** for the service banner |
 | "Mailbox limit reached" | Delete unused mailboxes or purchase extra seats via **Admin → Email → Add-ons** |
 | "Storage quota fully allocated" | Lower quotas on existing mailboxes or purchase extra storage |
-| Domain shows **SUSPENDED** | Subscription overdue > grace period or manual suspend applied — renew or admin‑reactivate |
+| Domain shows **SUSPENDED** | Subscription overdue > grace period or manual suspend applied. Renew, or ask an admin to reactivate |
 | Add‑on purchase fails | Insufficient wallet balance or plan doesn't allow add‑ons (price must be > 0) |
 
 Super-admins can monitor all institute domains under **Dashboard → Admin → Operations → Email Control**, where service state, override flags, and grace ends are displayed per domain.

@@ -19,7 +19,7 @@ Custom domains are a paid (Pro) feature. If you don't see the **Domain** menu, a
 
 `Dashboard → Website → Domain` → **Add Domain** → enter the full domain → Save.
 
-eEdu shows a **DNS setup table**. Keep it open — you'll copy the values.
+eEdu shows a **DNS setup table**. Keep it open, because you'll copy values from it.
 
 ---
 
@@ -35,7 +35,7 @@ Open your registrar's **DNS / Manage DNS** page and add exactly what eEdu shows:
 
 - For a **root domain** (no `www`), add a **redirect** to `www` (registrars don't allow CNAME at root).
 - **TTL:** leave default, or 300s.
-- Copy TXT values **exactly** — one extra space blocks verification.
+- Copy TXT values **exactly**. One extra space blocks verification.
 
 ---
 
@@ -54,7 +54,7 @@ Visit `https://www.yourdomain` (hard-refresh if you see the old page). Your eEdu
 <YouTube id="ZXCQwdVgDno" title="What are CNAME records?" />
 
 <Callout type="info" title="Note">
-Don't delete the TXT records after launch — they renew your free SSL certificate automatically.
+Don't delete the TXT records after launch. They renew your free SSL certificate automatically.
 </Callout>
 
 Next: **[Free SSL & Connection Verification](/en/docs/website-and-domain/ssl-and-verification)**.
