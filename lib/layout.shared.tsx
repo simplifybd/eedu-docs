@@ -2,10 +2,10 @@ import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import Image from "next/image";
 import { appName, gitConfig } from "./shared";
 
-export function baseOptions(): BaseLayoutProps {
+export function baseOptions(lang: string): BaseLayoutProps {
   return {
     nav: {
-      // JSX supported
+      url: `/${lang}/docs`,
       title: (
         <div className="flex items-center gap-2.5">
           <Image
