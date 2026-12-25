@@ -206,6 +206,13 @@ const redirects = `/  /en/docs  301
 /bn/docs/  /bn/docs  301
 /en/docs/*/  /en/docs/:splat  301
 /bn/docs/*/  /bn/docs/:splat  301
+/docs/*  /en/docs/:splat  301
+`;
+
+const headers = `/_next/static/media/*.woff2
+  X-Robots-Tag: noindex
+/manifest.webmanifest
+  X-Robots-Tag: noindex
 `;
 
 // helpers
@@ -249,11 +256,12 @@ async function main() {
   const pages = collectPages();
   writeFileSync(join(PUBLIC_DIR, "manifest.webmanifest"), manifest);
   writeFileSync(join(PUBLIC_DIR, "_redirects"), redirects);
+  writeFileSync(join(PUBLIC_DIR, "_headers"), headers);
   writeFileSync(join(PUBLIC_DIR, "llms.txt"), buildLlmsTxt(pages));
   writeFileSync(join(PUBLIC_DIR, "llms-full.txt"), buildLlmsFullTxt(pages));
 
   console.log(
-    `[prebuild] wrote search-index.json (${pages.length} pages), llms.txt, llms-full.txt, manifest.webmanifest, _redirects`,
+    `[prebuild] wrote search-index.json (${pages.length} pages), llms.txt, llms-full.txt, manifest.webmanifest, _redirects, _headers`,
   );
 }
 

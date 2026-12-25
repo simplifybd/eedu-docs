@@ -6,3 +6,4 @@
 /bn/docs/  /bn/docs  301
 /en/docs/*/  /en/docs/:splat  301
 /bn/docs/*/  /bn/docs/:splat  301
+/docs/*  /en/docs/:splat  301
