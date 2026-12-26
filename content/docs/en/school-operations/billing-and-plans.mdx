@@ -15,7 +15,7 @@ Everything about money your institute pays eEdu lives under **`Dashboard → Bil
 
 ## 1. See what your plan includes
 
-`Dashboard → Billing → My plan` lists the **Free** and paid tiers with what each one unlocks. The sidebar footer shows a live **usage meter** (students and classrooms used vs. your limit) and a **Renew** button.
+`Dashboard → Billing → My plan` lists the **Free** and paid tiers with what each one unlocks. The sidebar footer shows a live **usage meter** (students and classrooms used vs. your limit) and a button that opens My plan.
 
 Two features are paid-tier only: **SMS credits** and a **custom domain**. Everything else works on Free, including students, attendance, exams, fees, timetable, library and reports.
 
@@ -28,11 +28,33 @@ Two features are paid-tier only: **SMS credits** and a **custom domain**. Everyt
 3. Pay with **Pay Online** (bKash, Nagad, card…) or **Wallet Balance**.
 4. Confirm. Access unlocks immediately.
 
-Members who are not the owner see **Contact your workspace admin to upgrade the plan** instead of the payment options.
+Members who are not the owner never see prices, balances or unpaid bills. If something is not available to them, they are asked to contact the institute admin.
 
 <Callout type="info" title="Tip">
-The sidebar **Renew** button is the fastest path when a plan has simply expired.
+**My plan** shows next month's bill: billable students, amount due, wallet balance and what is still needed. You always see the price before you pay.
 </Callout>
+
+### What the paid plan costs
+
+- **৳5 per student each month, with a ৳500 minimum.** Active and suspended students count, and so does anyone still in a class. Archived, graduated and dropped-out students who are no longer in a class are free.
+- **Students added during the month** are paid from the wallet, only for the days left in that month. A few extra students are free: 10, or 5% of the students you paid for, whichever is more.
+- **If the wallet is short**, you get a notice and 7 days to top up. After that you cannot add students until it is paid. Everything else keeps working.
+- **Renewing early** adds one month after your current end date. If a month you paid ahead starts with fewer students, the difference goes back to your wallet.
+- **Changing plan** takes the unused days off the new price. Anything left over goes to your wallet.
+
+### When a plan ends
+
+| When | What happens |
+| ---- | ------------ |
+| 7, 3 and 1 day before | The owner gets a reminder in the app and by email. If auto-renew is on and the wallet covers the bill, only the 7-day reminder is sent |
+| Days 1–7 after the end | Everything keeps working. The owner sees the days left and the amount due, with reminders on days 1 and 5 |
+| From day 8 | The institute is **view-only**. You can open and download everything, pay, and contact support. Adding or changing anything waits until you renew |
+
+- **Your data is never deleted**, and a paid institute is never moved to Free on its own.
+- **To open everything again**, top up the wallet with the amount shown, or pay in **My plan**. It opens as soon as the payment is confirmed.
+- **Auto-renew** in My plan decides whether eEdu may take the bill from your wallet. When it is off, you only get reminders.
+- **Your public website stays online.** Only the online admission form closes while the institute is view-only.
+- **A free trial** has no extra 7 days. The institute becomes view-only when the trial ends.
 
 ---
 
@@ -76,7 +98,8 @@ Full steps are in [Student Fees & QR Receipts §5](/en/docs/school-operations/fe
 | Problem                                | Fix                                                          |
 | -------------------------------------- | ------------------------------------------------------------ |
 | Section says “unavailable”             | Your plan doesn't include it. Open **My plan** and upgrade |
-| “Access paused” banner                 | The workspace is past due. Click **Renew**                  |
+| “View-only until you renew” banner     | The plan ended more than 7 days ago. Top up or renew         |
+| Can't add students on the paid plan   | Extra students are unpaid. Top up the wallet                 |
 | Staff member can't open Wallet/My plan | Owner-only. Ask the owner                                    |
 | Coupon won't apply                     | Expired, wrong plan, or already used                         |
 | Gateway won't save                     | Check Client ID / Secret / API key with your provider        |
