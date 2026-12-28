@@ -60,13 +60,13 @@ Once the domain is **ACTIVE**, click **New mailbox**:
 | ----- | ------- |
 | Email address | `principal` → `principal@example.edu.bd` |
 | Display name | `Principal Office` |
-| Storage quota | 100–10240 MB (per your plan) |
+| Storage (GB) | From 0.1 GB up to 10 GB, as far as your storage reaches |
 
 <Callout type="warn">
   The mailbox password is shown **once** immediately after creation and is never stored by eEdu. Copy it before closing the dialog.
 </Callout>
 
-Mailboxes appear in a table with live usage, and can be edited (name, quota, active) or deleted at any time. Mailbox names like `admin`, `postmaster` and `noreply` are reserved.
+Mailboxes appear in a table with live usage, and can be edited (name, quota, active) or deleted at any time. A locked mailbox cannot be deleted, and its domain cannot be removed, until support unlocks it.
 
 Each mailbox row has extra actions:
 
@@ -117,10 +117,28 @@ The `Forwarders` section forwards all mail from a mailbox to another address (e.
 | **Free** | — (feature locked) | — | Not available | Not available |
 | **Pro** | per plan quota (e.g. 100) | per plan quota (e.g. 10 GB) | per-seat price set by your plan | per-GB price set by your plan |
 
-Add-on prices come from your plan. Admins can buy extra mailbox seats or extra storage (per GB) from **Admin → Email → Add-ons**, and the new limits reach the mail platform immediately.
+The top of the Email page shows how many mailboxes are in use, how much storage is filled, and how much storage you can still give to mailboxes.
+
+### Add mailboxes or storage
+
+Only the **institute owner** can do this, because it is paid from the institute wallet.
+
+1. Open `Dashboard → Communication → Email` and click **Add mailboxes or storage**.
+2. Choose **Mailboxes** or **Storage** and how many you need. You see your limit now, your limit after, and the exact price.
+3. Click **Pay from wallet**. If your wallet is short, the button takes you to the top-up instead.
+
+The page shows **Provisioning** until the mail server uses the new limits, usually within a minute. If it shows **Sync failed**, click **Retry**. You are never charged again for a retry.
+
+### How add-ons are charged
+
+- Add-ons are paid **monthly, together with your plan**. The first payment covers only the days left in the current month of your plan.
+- If your wallet covers the plan but not the add-ons, the plan renews first. The add-ons keep working for 7 more days. After that you cannot create mailboxes past your plan limit. **No mailbox or mail is deleted.**
+- If you remove your email domain, your add-ons stop renewing. While support has locked your domain, nothing is charged for them.
+- Unpaid add-ons start again on their own when your wallet covers them.
+- Click **Stop renewal** to end an add-on. It works until the date already paid for.
 
 <Callout type="info">
-  When add-ons are purchased, the domain quota on the mail platform updates automatically. No manual re-provisioning is needed.
+  Add-ons bought before monthly billing started stay free. They are listed as "Already paid, no monthly charge".
 </Callout>
 
 ---
@@ -136,7 +154,8 @@ Add-on prices come from your plan. Admins can buy extra mailbox seats or extra s
 The lifecycle job runs periodically and demotes the service state based on billing. Super‑admins can also:
 
 - **Suspend** a domain manually (overrides automatic state)
-- **Reactivate** a domain (clears suspension)
+- **Reactivate** a domain (keeps it active, whatever the plan says)
+- **Return to automatic**, so the service follows the plan again
 - **Extend grace** by 1–90 days (adds to `graceExtensionUntil`)
 
 These actions appear in the domain actions menu per domain in **Dashboard → Admin → Email Control**.
@@ -147,16 +166,25 @@ These actions appear in the domain actions menu per domain in **Dashboard → Ad
 
 ---
 
-## 10. Troubleshooting
+## 10. Locked mailboxes
+
+If a mailbox suddenly sends far too much mail, eEdu locks it, because its password was probably stolen. It is shown as **Locked**. Mail is kept, but the institute cannot unlock it. Change the password, then contact support. A super-admin can unlock it from **Email Control**.
+
+The whole domain can be locked in the same way. Renewing the plan does not open a locked domain.
+
+---
+
+## 11. Troubleshooting
 
 | Symptom | What to check |
 | -------- | ------------ |
 | Status stays **PENDING DNS** | One or more of MX/SPF/DKIM/DMARC is missing or still propagating. Click **Verify DNS** again |
 | Domain shows **ACTIVE** but can't send | Service may be in **GRACE**. Check **Dashboard → Communication → Email** for the service banner |
-| "Mailbox limit reached" | Delete unused mailboxes or purchase extra seats via **Admin → Email → Add-ons** |
-| "Storage quota fully allocated" | Lower quotas on existing mailboxes or purchase extra storage |
+| "Mailbox limit reached" | Delete unused mailboxes or ask the institute owner to add more (see section 8) |
+| "Storage quota fully allocated" | Give existing mailboxes less, or ask the institute owner to add storage |
 | Domain shows **SUSPENDED** | Subscription overdue > grace period or manual suspend applied. Renew, or ask an admin to reactivate |
-| Add‑on purchase fails | Insufficient wallet balance or plan doesn't allow add‑ons (price must be > 0) |
+| **Sync failed** | The mail server has not taken your new limits. Click **Retry**; eEdu also keeps trying |
+| Add-ons cannot be bought | The plan is unpaid, has no email add-ons, or no domain is connected. The page tells you which |
 
 Super-admins can monitor all institute domains under **Dashboard → Admin → Operations → Email Control**, where service state, override flags, and grace ends are displayed per domain.
 
