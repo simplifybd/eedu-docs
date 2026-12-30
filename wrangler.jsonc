@@ -2,8 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "eedu-docs",
   "compatibility_date": "2026-10-01",
+  "main": "worker.ts",
   "assets": {
     "directory": "out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Pages need the worker to pick a language; every other file is served directly.
+    "run_worker_first": ["/", "/docs", "/docs/*", "/en", "/en/*", "/bn", "/bn/*"],
   },
   "observability": {
     "logs": {

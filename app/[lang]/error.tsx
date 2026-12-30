@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 export default function LangError({
   error,
@@ -10,9 +9,6 @@ export default function LangError({
   error: Error & { digest?: string };
   retry: () => void;
 }) {
-  const pathname = usePathname() ?? "";
-  const lang = pathname.startsWith("/bn") ? "bn" : "en";
-
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-5 px-6 py-16 text-center">
       <p className="text-6xl font-bold tracking-tight text-fd-muted-foreground">
@@ -49,7 +45,7 @@ export default function LangError({
           Try again / আবার চেষ্টা করুন
         </button>
         <Link
-          href={`/${lang}/docs`}
+          href="/docs"
           className="rounded-lg border border-fd-border px-4 py-2 text-sm font-medium transition hover:bg-fd-accent hover:text-fd-accent-foreground"
         >
           Docs home

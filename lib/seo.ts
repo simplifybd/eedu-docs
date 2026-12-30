@@ -73,8 +73,8 @@ export const docsMetadata: Metadata = {
     type: 'website',
     siteName: siteConfig.name,
     url: siteConfig.url,
-    locale: 'en_BD',
-    alternateLocale: ['bn_BD'],
+    locale: 'bn_BD',
+    alternateLocale: ['en_BD'],
     title: siteConfig.title,
     description: siteConfig.description,
     images: [

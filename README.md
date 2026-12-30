@@ -65,11 +65,11 @@ public/
 
 The site is fully bilingual — `en` and `bn` — with a **language switcher** in the docs nav.
 
-- **URL scheme:** `docs.eedu.bd/en/docs/...` and `docs.eedu.bd/bn/docs/...`. `/`, `/docs`, `/en` and `/bn` are 302-redirected with `public/_redirects` (`/` → `/en/docs`, etc.). Browser `Accept-Language` negotiation is intentionally not used (fully static export).
+- **URL scheme:** one address per page for both languages: `docs.eedu.bd/docs/...`. The language comes from the `NEXT_LOCALE` cookie, and first-time visitors get Bangla. Old `/en/...` and `/bn/...` addresses redirect with 301; an old `/en` link also saves English when no language is saved. Browser `Accept-Language` negotiation is intentionally not used.
 - **Content:** every document exists twice, under `content/docs/en/` (English) and `content/docs/bn/` (Bangla). Section folders and file names match across languages so slugs align.
-- **Config:** `lib/i18n.ts` holds the `defineI18n({ languages: ['en','bn'], parser: 'dir' })` config plus Bangla UI (search/theme/pagination) string translations.
-- **Routing:** pages/layouts live under `app/[lang]/`. The docs are a **static export** (`output: 'export'`), so there is no middleware; locale redirects hang off the static `_redirects` file.
-- **SEO:** each page emits a canonical URL plus `hreflang` alternates (`en`, `bn`, `x-default`). `robots.txt`, `sitemap.xml` and `manifest.webmanifest` are generated into `public/` by `scripts/prebuild.mjs` at build time.
+- **Config:** `lib/i18n.ts` holds the `defineI18n` config (languages and default language from `lib/locale.ts`, `hideLocale: 'always'`) plus Bangla UI (search/theme/pagination) string translations.
+- **Routing:** pages/layouts live under `app/[lang]/`. The docs are a **static export** (`output: 'export'`) with both languages under `out/bn` and `out/en`. `worker.ts` picks the file by cookie and handles the redirects. `next dev` does the same with rewrites in `next.config.mjs`.
+- **SEO:** each page emits one clean canonical URL, without `hreflang`. Search engines send no cookie, so they index the Bangla pages. `robots.txt`, `sitemap.xml` and `manifest.webmanifest` are generated into `public/` by `scripts/prebuild.mjs` at build time.
 
 To add a new page: write the `.mdx` in **both** `content/docs/en/<section>/` and `content/docs/bn/<section>/`, list it in the matching `meta.json` `pages` array, and keep the file names identical.
 
@@ -168,16 +168,15 @@ Known renames: `Home → House`, `Fingerprint → FingerprintPattern`.
 
 ## Deployment (Cloudflare)
 
-`docs.eedu.bd` is a **fully static Next.js export** — `output: 'export'`, no server runtime, no middleware, no Node-only route handlers. Everything generates into `out/` and Cloudflare serves it at the edge.
+`docs.eedu.bd` is a **fully static Next.js export** — `output: 'export'`, no Node server and no Next.js middleware. Everything generates into `out/`, and a small Cloudflare Worker (`worker.ts`) picks the language of each page.
 
 - **`next.config.mjs`** — `output: 'export'` + `images: { unoptimized: true }`.
 - **`scripts/prebuild.mjs`** — runs before `next build` (npm/pnpm `prebuild` hook) and generates into `public/`:
   - `search/search-index.json` — Fumadocs **static search index** (i18n, unified ZBSearch export) built with `createI18nSearchAPI('simple', …)`.
   - `robots.txt`, `sitemap.xml` (all localized pages), `manifest.webmanifest`.
-  - `_redirects` — `/ → /en/docs`, `/docs → /en/docs`, `/en → /en/docs`, `/bn → /bn/docs` (302s).
-- **Search** — the built-in search dialog is switched to the static client via `RootProvider search={{ options: { type: 'static', api: '/search/search-index.json' } }}` in `app/[lang]/layout.tsx`. It downloads the index and searches 100% client-side, with per-locale filtering.
-- **`public/_redirects`**, **`public/manifest.webmanifest`**, **`public/robots.txt`**, **`public/sitemap.xml`** replace the Next.js metadata/route handlers that don't exist in static export.
-- **`wrangler.jsonc`** — committed Cloudflare config. Because the build pipeline runs `npx wrangler deploy`, wrangler is pointed at the static export as **Worker Static Assets** (`assets: { directory: "out" }`) so it never falls into the OpenNext/`output:'standalone'` flow.
+- **Search** — the built-in search dialog is switched to the static client via `RootProvider search={{ options: { type: 'static', api: '/search/search-index.json' } }}` in `components/docs-provider.tsx`. It downloads the index and searches 100% client-side, with per-locale filtering.
+- **`public/manifest.webmanifest`**, **`public/robots.txt`**, **`public/sitemap.xml`** replace the Next.js metadata/route handlers that don't exist in static export.
+- **`wrangler.jsonc`** — committed Cloudflare config. Because the build pipeline runs `npx wrangler deploy`, wrangler is pointed at the static export as **Worker Static Assets** (`assets: { directory: "out" }`) plus `worker.ts` as `main`; `run_worker_first` sends only page addresses through the worker. This way it never falls into the OpenNext/`output:'standalone'` flow.
 - **`.github/workflows/ci.yml`** — freeze-install → `pnpm types:check` → `pnpm build`.
 
 ### Deploy
@@ -195,22 +194,9 @@ pnpm preview        # wrangler pages dev out  (local static preview)
 > **Why not OpenNext?** An earlier build log showed `wrangler deploy` auto-detecting Next.js, running `@opennextjs/cloudflare migrate`, and failing on
 > `ENOENT: .next/standalone/.next/server/pages-manifest.json` — OpenNext requires `output: 'standalone'`, which is incompatible with our static export. Committing `wrangler.jsonc` with `assets.directory` prevents that.
 
-### Alternative: Cloudflare Pages dashboard
-
-If you deploy from the Pages Git panel instead of wrangler:
-
-| Setting | Value |
-| --- | --- |
-| Framework preset | **Next.js (Static HTML Export)** |
-| Build command | `pnpm build` |
-| Build output directory | `out` |
-| Node version | `NODE_VERSION=22` (as env var, or `.node-version`) |
-| Environment variables | `NEXT_PUBLIC_SITE_URL=https://docs.eedu.bd` |
-| Compatibility flags | None (no `nodejs_compat` needed — pure static) |
-
 ### Notes / tradeoffs of full static export
 
-- **No middleware**: `Accept-Language` negotiation and `Accept: text/markdown`/`.md` content negotiation were removed. Unprefixed paths redirect to English via `_redirects`; visitors switch language with the nav dropdown.
+- **No middleware**: `Accept-Language` negotiation and `Accept: text/markdown`/`.md` content negotiation were removed. Pages open in Bangla by default; visitors switch language with the nav dropdown.
 - **No per-page OG route**: all pages share the static `/images/logo.png` social preview image.
 - **No server search**: search is client-side against the prebuilt index (fast, fully static).
 - Dynamic/Image optimization is off (`unoptimized`) since there is no server to resize images.

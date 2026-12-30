@@ -39,16 +39,16 @@ description: "পাঞ্চ না আসা, দেরিতে আসা ব
 
 ## ৪. পাঞ্চে "Error"
 
-ডিভাইস ইউজার আইডি কারো সাথে মেলে না: আইডি নোট করুন, শিক্ষার্থীর ভর্তি নম্বর/শিক্ষকের এমপ্লয়ি আইডির সাথে মেলান, তারপর ম্যাপিং ঠিক করুন বা আবার এনরোল করুন। Error কখনো জাল অনুপস্থিতি বানায় না। দেখুন [ইউজার আইডি ম্যাপিং](/bn/docs/hardware-guide/user-id-mapping)।
+ডিভাইস ইউজার আইডি কারো সাথে মেলে না: আইডি নোট করুন, শিক্ষার্থীর ভর্তি নম্বর/শিক্ষকের এমপ্লয়ি আইডির সাথে মেলান, তারপর ম্যাপিং ঠিক করুন বা আবার এনরোল করুন। Error কখনো জাল অনুপস্থিতি বানায় না। দেখুন [ইউজার আইডি ম্যাপিং](/docs/hardware-guide/user-id-mapping)।
 
 ---
 
 ## ৫. কিছুই আসেনি (ডিভাইস দিক)
 
-push mode, server `api.eedu.bd` / port 443, secret key, ডিভাইস [eEdu-র signed push সাপোর্ট করে কি না](/bn/docs/hardware-guide/device-cloud-config), ইন্টারনেট ও ঘড়ি (প্রতিষ্ঠানের timezone, `Asia/Dhaka`) দেখুন।
+push mode, server `api.eedu.bd` / port 443, secret key, ডিভাইস [eEdu-র signed push সাপোর্ট করে কি না](/docs/hardware-guide/device-cloud-config), ইন্টারনেট ও ঘড়ি (প্রতিষ্ঠানের timezone, `Asia/Dhaka`) দেখুন।
 
 <Callout type="info" title="নোট">
-ভুল key, ভুল signature বা ভুল সময়ের রিকোয়েস্ট **সংরক্ষিত হয় না**, তাই Punch Logs-এ দেখা যায় না। এখানে কিছু না দেখলে ডিভাইসের নিজস্ব push/error লগ দেখুন। সম্পূর্ণ নির্দেশনা: [ডিভাইস অফলাইন ও সিঙ্ক](/bn/docs/hardware-guide/offline-and-sync-troubleshooting)। নেটওয়ার্ক ফিরলে কিছুক্ষণ অপেক্ষা করুন, ডিভাইস বাফার করে আবার পাঠায়।
+ভুল key, ভুল signature বা ভুল সময়ের রিকোয়েস্ট **সংরক্ষিত হয় না**, তাই Punch Logs-এ দেখা যায় না। এখানে কিছু না দেখলে ডিভাইসের নিজস্ব push/error লগ দেখুন। সম্পূর্ণ নির্দেশনা: [ডিভাইস অফলাইন ও সিঙ্ক](/docs/hardware-guide/offline-and-sync-troubleshooting)। নেটওয়ার্ক ফিরলে কিছুক্ষণ অপেক্ষা করুন, ডিভাইস বাফার করে আবার পাঠায়।
 </Callout>
 
 ---
@@ -63,10 +63,10 @@ push mode, server `api.eedu.bd` / port 443, secret key, ডিভাইস [eEdu
 
 | লক্ষণ | আগে যা করবেন |
 | --- | --- |
-| Punch Logs খালি | [ডিভাইস অফলাইন ও সিঙ্ক](/bn/docs/hardware-guide/offline-and-sync-troubleshooting): নেটওয়ার্ক, push mode, key, ঘড়ি |
+| Punch Logs খালি | [ডিভাইস অফলাইন ও সিঙ্ক](/docs/hardware-guide/offline-and-sync-troubleshooting): নেটওয়ার্ক, push mode, key, ঘড়ি |
 | পাঞ্চ আছে, রেজিস্টার খালি | ভুল ক্লাস/shift/তারিখ |
 | "Present" নয়, "Late" | late-cutoff সেটিং |
 | Error status | ইউজার আইডি ম্যাপিং |
 | অনুপস্থিতি ভুল | ভর্তি / শিক্ষাবর্ষ / অনুমোদিত ছুটি |
 
-পরের গাইড: **[পেমেন্ট ও রসিদ যাচাই](/bn/docs/troubleshooting/payment-and-receipt-issues)**।
+পরের গাইড: **[পেমেন্ট ও রসিদ যাচাই](/docs/troubleshooting/payment-and-receipt-issues)**।

@@ -1,5 +1,5 @@
-import { RootProvider } from 'fumadocs-ui/provider/next';
 import { i18nProvider } from 'fumadocs-ui/i18n';
+import { DocsProvider } from '@/components/docs-provider';
 import { translations } from '@/lib/i18n';
 import {
   absoluteUrl,
@@ -94,14 +94,9 @@ export default async function Layout({
         className="flex flex-col min-h-screen"
         suppressHydrationWarning
       >
-        <RootProvider
-          i18n={i18nProvider(translations, lang)}
-          search={{
-            options: { type: 'static', api: '/search/search-index.json' },
-          }}
-        >
+        <DocsProvider i18n={i18nProvider(translations, lang)}>
           {children}
-        </RootProvider>
+        </DocsProvider>
       </body>
     </html>
   );

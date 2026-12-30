@@ -1,16 +1,13 @@
 import { defineI18n } from 'fumadocs-core/i18n';
 import { uiTranslations } from 'fumadocs-ui/i18n';
+import { defaultLocale, locales } from './locale';
 
 export const i18n = defineI18n({
-  languages: ['en', 'bn'],
-  defaultLanguage: 'en',
+  languages: [...locales],
+  defaultLanguage: defaultLocale,
+  hideLocale: 'always',
   parser: 'dir',
 });
-
-export const languages = [
-  { locale: 'en', name: 'English' },
-  { locale: 'bn', name: 'বাংলা' },
-];
 
 export const translations = i18n
   .translations()

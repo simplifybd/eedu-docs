@@ -26,16 +26,10 @@ export function NotFoundDocument() {
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/en/docs"
+            href="/docs"
             className="rounded-lg bg-fd-primary px-4 py-2 text-sm font-medium text-fd-primary-foreground transition hover:opacity-90"
           >
-            English docs
-          </Link>
-          <Link
-            href="/bn/docs"
-            className="rounded-lg border border-fd-border px-4 py-2 text-sm font-medium transition hover:bg-fd-accent hover:text-fd-accent-foreground"
-          >
-            বাংলা ডকস
+            Docs home / ডকস হোম
           </Link>
         </div>
       </body>

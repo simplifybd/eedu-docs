@@ -1,12 +1,12 @@
 # eEdu.bd Help Center
 
-> Official step-by-step documentation for eEdu.bd, the school management platform for schools, colleges, madrasas and coaching centres in Bangladesh. It covers biometric/RFID attendance devices, daily school operations (students, teachers, attendance, exams and results, fees and receipts, payroll, library, transport and hostel), institute websites and custom domains, the student and parent portal, and troubleshooting. Every guide exists in English (/en/docs) and Bengali (/bn/docs).
+> Official step-by-step documentation for eEdu.bd, the school management platform for schools, colleges, madrasas and coaching centres in Bangladesh. It covers biometric/RFID attendance devices, daily school operations (students, teachers, attendance, exams and results, fees and receipts, payroll, library, transport and hostel), institute websites and custom domains, the student and parent portal, and troubleshooting. Every guide exists in Bengali and English at the same address: it opens in Bengali unless the reader has chosen English.
 
 Product site: https://eedu.bd (pricing: https://eedu.bd/pricing, FAQ: https://eedu.bd/faq). Support: support@eedu.bd, +880 9696-600240.
 
 ## Connect an Attendance Device
 
-Source: https://docs.eedu.bd/en/docs/hardware-guide/device-cloud-config
+Source: https://docs.eedu.bd/docs/hardware-guide/device-cloud-config
 
 Connect a fingerprint, face or RFID attendance device that supports eEdu's signed push so every punch arrives automatically.
 
@@ -46,11 +46,11 @@ Students are marked **Present** or **Late** by your class timing rules; teacher 
 
 Two habits prevent most support calls: keep the clock NTP-synced, and keep the Device Secret Key in a password manager.
 
-Next: **[Map Device User IDs to Students & Teachers](https://docs.eedu.bd/en/docs/hardware-guide/user-id-mapping)**.
+Next: **[Map Device User IDs to Students & Teachers](https://docs.eedu.bd/docs/hardware-guide/user-id-mapping)**.
 
 ## Fixing Offline & Sync Problems
 
-Source: https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting
+Source: https://docs.eedu.bd/docs/hardware-guide/offline-and-sync-troubleshooting
 
 Diagnose a device that is offline, not sending punches, or showing the wrong time.
 
@@ -92,7 +92,7 @@ Wrong time = wrong day/late status.
 
 1. Open **`Dashboard → Students → Attendance → Settings`** (Devices section).
 2. Check **status** (Active?) and the **Pending buffer** count. A non-zero buffer means eEdu is still catching up, so wait a moment.
-3. Open **Punch Logs**: for what each status means (listed / Error / missing), see [Attendance: Logs Won't Sync](https://docs.eedu.bd/en/docs/troubleshooting/attendance-sync-issues) §1.
+3. Open **Punch Logs**: for what each status means (listed / Error / missing), see [Attendance: Logs Won't Sync](https://docs.eedu.bd/docs/troubleshooting/attendance-sync-issues) §1.
 
 ---
 
@@ -104,15 +104,15 @@ Wrong time = wrong day/late status.
 | Some punches missing | Network drop; device buffers and re-sends when back |
 | Wrong day/time | Device clock/timezone |
 
-**Wrong person** or an **Error** status is a mapping problem, covered in [Attendance: Logs Won't Sync](https://docs.eedu.bd/en/docs/troubleshooting/attendance-sync-issues) §4.
+**Wrong person** or an **Error** status is a mapping problem, covered in [Attendance: Logs Won't Sync](https://docs.eedu.bd/docs/troubleshooting/attendance-sync-issues) §4.
 
 If it still fails, contact eEdu support with the device **model, serial and status**.
 
-Next: **[Connect Your Own Domain](https://docs.eedu.bd/en/docs/website-and-domain/connect-your-domain)**.
+Next: **[Connect Your Own Domain](https://docs.eedu.bd/docs/website-and-domain/connect-your-domain)**.
 
 ## Map Device User IDs to Students & Teachers
 
-Source: https://docs.eedu.bd/en/docs/hardware-guide/user-id-mapping
+Source: https://docs.eedu.bd/docs/hardware-guide/user-id-mapping
 
 Make each fingerprint or card match the right person by enrolling the exact eEdu ID on the device.
 
@@ -154,11 +154,11 @@ Open **Dashboard → Students → Attendance → Settings → Devices** → **Pu
 | **Error: Student / Teacher not recognized on this device** | No eEdu person has this ID. | Check the ID on the device against eEdu. |
 | **Error: Student not enrolled in any active class** | The person exists but is not in an active class. | Add the student to a class. |
 
-Next: **[Fixing Offline & Sync Problems](https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting)**.
+Next: **[Fixing Offline & Sync Problems](https://docs.eedu.bd/docs/hardware-guide/offline-and-sync-troubleshooting)**.
 
 ## eEdu.bd Help Center
 
-Source: https://docs.eedu.bd/en/docs
+Source: https://docs.eedu.bd/docs
 
 Short, visual, step-by-step guides to set up devices, run your school and go live on your own domain.
 
@@ -173,11 +173,11 @@ Fix common problems fast.
 
 ## Popular tasks
 
-- **Take today's attendance** → [Daily Attendance](https://docs.eedu.bd/en/docs/school-operations/daily-attendance)
-- **Collect fees and print a QR receipt** → [Fee Collection](https://docs.eedu.bd/en/docs/school-operations/fee-collection-and-receipts)
-- **Set up an attendance device** → [Device Setup](https://docs.eedu.bd/en/docs/hardware-guide/device-cloud-config)
-- **Run this month's salary** → [Payroll](https://docs.eedu.bd/en/docs/school-operations/payroll-and-salary)
-- **Use your own domain** → [Connect Your Domain](https://docs.eedu.bd/en/docs/website-and-domain/connect-your-domain)
+- **Take today's attendance** → [Daily Attendance](https://docs.eedu.bd/docs/school-operations/daily-attendance)
+- **Collect fees and print a QR receipt** → [Fee Collection](https://docs.eedu.bd/docs/school-operations/fee-collection-and-receipts)
+- **Set up an attendance device** → [Device Setup](https://docs.eedu.bd/docs/hardware-guide/device-cloud-config)
+- **Run this month's salary** → [Payroll](https://docs.eedu.bd/docs/school-operations/payroll-and-salary)
+- **Use your own domain** → [Connect Your Domain](https://docs.eedu.bd/docs/website-and-domain/connect-your-domain)
 
 ## How to read these guides
 
@@ -187,7 +187,7 @@ Fix common problems fast.
 
 ## Live Demo
 
-Source: https://docs.eedu.bd/en/docs/live-demo
+Source: https://docs.eedu.bd/docs/live-demo
 
 Try eEdu with a fully set-up sample school — no sign-up needed. Switch between principal, teacher, parent and student views.
 
@@ -217,7 +217,7 @@ Use the **role buttons** in the toolbar to switch views at any time.
 
 ## Add & Manage Students
 
-Source: https://docs.eedu.bd/en/docs/school-operations/add-and-manage-students
+Source: https://docs.eedu.bd/docs/school-operations/add-and-manage-students
 
 Add a student, link guardians, enrol them into a classroom, download ID cards, and import or export the register.
 
@@ -318,11 +318,11 @@ Most list screens in eEdu share the same flow, so learning it once covers studen
 | Wrong class on old records | Expected. Transfers leave old records with the original class |
 | Import fails at confirm | Fix the rows in the error report and re-upload |
 
-Next: **[Class Routine & Timetable](https://docs.eedu.bd/en/docs/school-operations/class-routine-and-timetable)**.
+Next: **[Class Routine & Timetable](https://docs.eedu.bd/docs/school-operations/class-routine-and-timetable)**.
 
 ## Add Teachers & Set Permissions
 
-Source: https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions
+Source: https://docs.eedu.bd/docs/school-operations/add-teachers-and-permissions
 
 Add staff records, give them a login, and control what each person can see and do.
 
@@ -342,7 +342,7 @@ Add staff records, give them a login, and control what each person can see and d
 | **Show on website** | list them on your public “Our Teachers” page |
 | **Grant dashboard access** | give them a login (step 2) |
 
-Save. The **Employee ID** (e.g. `000017`) is also the number biometric devices use. See [User ID mapping](https://docs.eedu.bd/en/docs/hardware-guide/user-id-mapping).
+Save. The **Employee ID** (e.g. `000017`) is also the number biometric devices use. See [User ID mapping](https://docs.eedu.bd/docs/hardware-guide/user-id-mapping).
 
 ---
 
@@ -383,11 +383,11 @@ Each teacher gets a personal **My Space**: profile, attendance and calendar, lea
 
 Open the teacher → **Archive** (keeps records, drops login). History stays in reports. If they return, restoring brings back the HR record only, so re-grant access separately.
 
-Next: **[Add & Manage Students](https://docs.eedu.bd/en/docs/school-operations/add-and-manage-students)**.
+Next: **[Add & Manage Students](https://docs.eedu.bd/docs/school-operations/add-and-manage-students)**.
 
 ## Plans, Billing & Payments
 
-Source: https://docs.eedu.bd/en/docs/school-operations/billing-and-plans
+Source: https://docs.eedu.bd/docs/school-operations/billing-and-plans
 
 Check your plan, upgrade or renew with a coupon, top up the wallet, and track invoices and transactions.
 
@@ -399,7 +399,7 @@ Everything about money your institute pays eEdu lives under **`Dashboard → Bil
 
 ## 1. See what your plan includes
 
-`Dashboard → Billing → My plan` lists the **Free** and paid tiers with what each one unlocks. The sidebar footer shows a live **usage meter** (students and classrooms used vs. your limit) and a **Renew** button.
+`Dashboard → Billing → My plan` lists the **Free** and paid tiers with what each one unlocks. The sidebar footer shows a live **usage meter** (students and classrooms used vs. your limit) and a button that opens My plan.
 
 Two features are paid-tier only: **SMS credits** and a **custom domain**. Everything else works on Free, including students, attendance, exams, fees, timetable, library and reports.
 
@@ -412,9 +412,31 @@ Two features are paid-tier only: **SMS credits** and a **custom domain**. Everyt
 3. Pay with **Pay Online** (bKash, Nagad, card…) or **Wallet Balance**.
 4. Confirm. Access unlocks immediately.
 
-Members who are not the owner see **Contact your workspace admin to upgrade the plan** instead of the payment options.
+Members who are not the owner never see prices, balances or unpaid bills. If something is not available to them, they are asked to contact the institute admin.
 
-The sidebar **Renew** button is the fastest path when a plan has simply expired.
+**My plan** shows next month's bill: billable students, amount due, wallet balance and what is still needed. You always see the price before you pay.
+
+### What the paid plan costs
+
+- **৳5 per student each month, with a ৳500 minimum.** Active and suspended students count, and so does anyone still in a class. Archived, graduated and dropped-out students who are no longer in a class are free.
+- **Students added during the month** are paid from the wallet, only for the days left in that month. A few extra students are free: 10, or 5% of the students you paid for, whichever is more.
+- **If the wallet is short**, you get a notice and 7 days to top up. After that you cannot add students until it is paid. Everything else keeps working.
+- **Renewing early** adds one month after your current end date. If a month you paid ahead starts with fewer students, the difference goes back to your wallet.
+- **Changing plan** takes the unused days off the new price. Anything left over goes to your wallet.
+
+### When a plan ends
+
+| When | What happens |
+| ---- | ------------ |
+| 7, 3 and 1 day before | The owner gets a reminder in the app and by email. If auto-renew is on and the wallet covers the bill, only the 7-day reminder is sent |
+| Days 1–7 after the end | Everything keeps working. The owner sees the days left and the amount due, with reminders on days 1 and 5 |
+| From day 8 | The institute is **view-only**. You can open and download everything, pay, and contact support. Adding or changing anything waits until you renew |
+
+- **Your data is never deleted**, and a paid institute is never moved to Free on its own.
+- **To open everything again**, top up the wallet with the amount shown, or pay in **My plan**. It opens as soon as the payment is confirmed.
+- **Auto-renew** in My plan decides whether eEdu may take the bill from your wallet. When it is off, you only get reminders.
+- **Your public website stays online.** Only the online admission form closes while the institute is view-only.
+- **A free trial** has no extra 7 days. The institute becomes view-only when the trial ends.
 
 ---
 
@@ -449,7 +471,7 @@ Use an invoice PDF as your accounting record; use Transactions to reconcile what
 
 Setup for parents paying fees online lives in `Dashboard → Billing → Payment Gateway`: connect a provider (bKash, Nagad, SSLCommerz, ShurjoPay, ePS, aamarPay, DGePay) and enter your own merchant credentials.
 
-Full steps are in [Student Fees & QR Receipts §5](https://docs.eedu.bd/en/docs/school-operations/fee-collection-and-receipts).
+Full steps are in [Student Fees & QR Receipts §5](https://docs.eedu.bd/docs/school-operations/fee-collection-and-receipts).
 
 ---
 
@@ -458,16 +480,17 @@ Full steps are in [Student Fees & QR Receipts §5](https://docs.eedu.bd/en/docs/
 | Problem                                | Fix                                                          |
 | -------------------------------------- | ------------------------------------------------------------ |
 | Section says “unavailable”             | Your plan doesn't include it. Open **My plan** and upgrade |
-| “Access paused” banner                 | The workspace is past due. Click **Renew**                  |
+| “View-only until you renew” banner     | The plan ended more than 7 days ago. Top up or renew         |
+| Can't add students on the paid plan   | Extra students are unpaid. Top up the wallet                 |
 | Staff member can't open Wallet/My plan | Owner-only. Ask the owner                                    |
 | Coupon won't apply                     | Expired, wrong plan, or already used                         |
 | Gateway won't save                     | Check Client ID / Secret / API key with your provider        |
 
-Next: **[Exams, Marks & Results](https://docs.eedu.bd/en/docs/school-operations/exams-marks-and-results)**.
+Next: **[Exams, Marks & Results](https://docs.eedu.bd/docs/school-operations/exams-marks-and-results)**.
 
 ## Class Routine & Timetable
 
-Source: https://docs.eedu.bd/en/docs/school-operations/class-routine-and-timetable
+Source: https://docs.eedu.bd/docs/school-operations/class-routine-and-timetable
 
 Create classrooms and subjects, then build the weekly routine that powers period-wise attendance.
 
@@ -543,16 +566,16 @@ Students and parents see the same calendar under their **Timetable → Academic 
 
 | Problem | Fix |
 | --- | --- |
-| Teacher missing | Add them first ([Teachers guide](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions)) |
+| Teacher missing | Add them first ([Teachers guide](https://docs.eedu.bd/docs/school-operations/add-teachers-and-permissions)) |
 | Subject missing | Assign it to the classroom (step 3) |
 | Conflict warning | Move one of the two clashing periods |
 | Event not visible | Tick **Show on public website** and pick the right audience |
 
-Next: **[Student Fees & QR Receipts](https://docs.eedu.bd/en/docs/school-operations/fee-collection-and-receipts)**.
+Next: **[Student Fees & QR Receipts](https://docs.eedu.bd/docs/school-operations/fee-collection-and-receipts)**.
 
 ## Notices, SMS & In-App Chat
 
-Source: https://docs.eedu.bd/en/docs/school-operations/communication-and-notices
+Source: https://docs.eedu.bd/docs/school-operations/communication-and-notices
 
 Broadcast announcements, send SMS messages, and use in-app chat.
 
@@ -599,15 +622,15 @@ Attendance and absence alerts also draw from the same credit, so recharge before
 | SMS not delivered | Low credit or invalid number |
 | Guardian didn't get it | Tick the SMS channel when sending |
 
-Next: **[Transport & Hostel](https://docs.eedu.bd/en/docs/school-operations/transport-and-hostel)**.
+Next: **[Transport & Hostel](https://docs.eedu.bd/docs/school-operations/transport-and-hostel)**.
 
 ## Daily Attendance
 
-Source: https://docs.eedu.bd/en/docs/school-operations/daily-attendance
+Source: https://docs.eedu.bd/docs/school-operations/daily-attendance
 
 Mark daily or period-wise attendance, review calendars, export registers, and alert guardians about absences.
 
-Device punch setup lives in [Device & Biometric Setup](https://docs.eedu.bd/en/docs/hardware-guide/device-cloud-config). This page covers the daily register.
+Device punch setup lives in [Device & Biometric Setup](https://docs.eedu.bd/docs/hardware-guide/device-cloud-config). This page covers the daily register.
 
 ---
 
@@ -661,13 +684,13 @@ Alerts use your institute's SMS credit. Check the sender ID and balance first.
 | --- | --- |
 | Can't save | Weekly holiday, or no **Write** permission |
 | Everyone is Late | Cut-off too early, or device clock wrong |
-| Punch missing | See [Offline & sync](https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting) |
+| Punch missing | See [Offline & sync](https://docs.eedu.bd/docs/hardware-guide/offline-and-sync-troubleshooting) |
 
-Next: **[Homework & Assignments](https://docs.eedu.bd/en/docs/school-operations/homework-and-assignments)**.
+Next: **[Homework & Assignments](https://docs.eedu.bd/docs/school-operations/homework-and-assignments)**.
 
 ## Exams, Marks & Results
 
-Source: https://docs.eedu.bd/en/docs/school-operations/exams-marks-and-results
+Source: https://docs.eedu.bd/docs/school-operations/exams-marks-and-results
 
 Create exam terms and schedules, enter marks, and publish tabulation sheets, merit lists, seat plans and report cards.
 
@@ -685,7 +708,7 @@ Create exam terms and schedules, enter marks, and publish tabulation sheets, mer
 2. Pick the term and classroom → the student roster appears with each subject's components (CQ / MCQ / Practical / Viva).
 3. Enter marks (or **import** from a spreadsheet). A component left blank is marked “missing”.
 
-Pass marks and totals come from the subject setup, so fix those in [Subjects](https://docs.eedu.bd/en/docs/school-operations/class-routine-and-timetable) before marks entry.
+Pass marks and totals come from the subject setup, so fix those in [Subjects](https://docs.eedu.bd/docs/school-operations/class-routine-and-timetable) before marks entry.
 
 ---
 
@@ -732,11 +755,11 @@ Published documents:
 | Result not visible to family | Publish it (owner only) |
 | Wrong total | Correct the subject's component totals |
 
-Next: **[Daily Attendance](https://docs.eedu.bd/en/docs/school-operations/daily-attendance)**.
+Next: **[Daily Attendance](https://docs.eedu.bd/docs/school-operations/daily-attendance)**.
 
 ## Student Fees & QR Receipts
 
-Source: https://docs.eedu.bd/en/docs/school-operations/fee-collection-and-receipts
+Source: https://docs.eedu.bd/docs/school-operations/fee-collection-and-receipts
 
 Set up fees, collect at the counter or online, and print receipts parents can verify by QR.
 
@@ -812,14 +835,14 @@ Open the fee → set **Waived amount** for a scholarship (record a free ৳0 pay
 | --- | --- |
 | Bill not showing | Check month/year and active classroom |
 | “Exceeds remaining due” | Collect less, or waive/discount first |
-| Online payment stuck | eEdu settles on return. See [payment issues](https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues) |
+| Online payment stuck | eEdu settles on return. See [payment issues](https://docs.eedu.bd/docs/troubleshooting/payment-and-receipt-issues) |
 | Receipt shows invalid | Issue a new receipt and void the old one |
 
-Next: **[Plans, Billing & Payments](https://docs.eedu.bd/en/docs/school-operations/billing-and-plans)**.
+Next: **[Plans, Billing & Payments](https://docs.eedu.bd/docs/school-operations/billing-and-plans)**.
 
 ## Homework & Assignments
 
-Source: https://docs.eedu.bd/en/docs/school-operations/homework-and-assignments
+Source: https://docs.eedu.bd/docs/school-operations/homework-and-assignments
 
 Assign homework to a class, track who submitted, and grade submissions — visible to students and parents.
 
@@ -859,7 +882,7 @@ Open a submission → add a **mark** and optional **feedback** → save.
 - **Student:** `Academics → Homework` shows the description, due date and attachments, and lets them upload their answer.
 - **Parent:** the same list per child, to follow up at home.
 
-Full walkthrough for families: [Student & Parent Portal](https://docs.eedu.bd/en/docs/student-and-parent-portal).
+Full walkthrough for families: [Student & Parent Portal](https://docs.eedu.bd/docs/student-and-parent-portal).
 
 ## Troubleshooting
 
@@ -869,11 +892,11 @@ Full walkthrough for families: [Student & Parent Portal](https://docs.eedu.bd/en
 | Can't upload | Portal access missing, or the due date passed |
 | Wrong subject | Add the subject to the class first |
 
-Next: **[Notices, SMS & In-App Chat](https://docs.eedu.bd/en/docs/school-operations/communication-and-notices)**.
+Next: **[Notices, SMS & In-App Chat](https://docs.eedu.bd/docs/school-operations/communication-and-notices)**.
 
 ## Institute Email
 
-Source: https://docs.eedu.bd/en/docs/school-operations/institute-email
+Source: https://docs.eedu.bd/docs/school-operations/institute-email
 
 Send email from your own domain and manage staff mailboxes with 3-tier lifecycle management.
 
@@ -932,11 +955,11 @@ Once the domain is **ACTIVE**, click **New mailbox**:
 | ----- | ------- |
 | Email address | `principal` → `principal@example.edu.bd` |
 | Display name | `Principal Office` |
-| Storage quota | 100–10240 MB (per your plan) |
+| Storage (GB) | From 0.1 GB up to 10 GB, as far as your storage reaches |
 
   The mailbox password is shown **once** immediately after creation and is never stored by eEdu. Copy it before closing the dialog.
 
-Mailboxes appear in a table with live usage, and can be edited (name, quota, active) or deleted at any time. Mailbox names like `admin`, `postmaster` and `noreply` are reserved.
+Mailboxes appear in a table with live usage, and can be edited (name, quota, active) or deleted at any time. A locked mailbox cannot be deleted, and its domain cannot be removed, until support unlocks it.
 
 Each mailbox row has extra actions:
 
@@ -987,9 +1010,27 @@ The `Forwarders` section forwards all mail from a mailbox to another address (e.
 | **Free** | — (feature locked) | — | Not available | Not available |
 | **Pro** | per plan quota (e.g. 100) | per plan quota (e.g. 10 GB) | per-seat price set by your plan | per-GB price set by your plan |
 
-Add-on prices come from your plan. Admins can buy extra mailbox seats or extra storage (per GB) from **Admin → Email → Add-ons**, and the new limits reach the mail platform immediately.
+The top of the Email page shows how many mailboxes are in use, how much storage is filled, and how much storage you can still give to mailboxes.
 
-  When add-ons are purchased, the domain quota on the mail platform updates automatically. No manual re-provisioning is needed.
+### Add mailboxes or storage
+
+Only the **institute owner** can do this, because it is paid from the institute wallet.
+
+1. Open `Dashboard → Communication → Email` and click **Add mailboxes or storage**.
+2. Choose **Mailboxes** or **Storage** and how many you need. You see your limit now, your limit after, and the exact price.
+3. Click **Pay from wallet**. If your wallet is short, the button takes you to the top-up instead.
+
+The page shows **Provisioning** until the mail server uses the new limits, usually within a minute. If it shows **Sync failed**, click **Retry**. You are never charged again for a retry.
+
+### How add-ons are charged
+
+- Add-ons are paid **monthly, together with your plan**. The first payment covers only the days left in the current month of your plan.
+- If your wallet covers the plan but not the add-ons, the plan renews first. The add-ons keep working for 7 more days. After that you cannot create mailboxes past your plan limit. **No mailbox or mail is deleted.**
+- If you remove your email domain, your add-ons stop renewing. While support has locked your domain, nothing is charged for them.
+- Unpaid add-ons start again on their own when your wallet covers them.
+- Click **Stop renewal** to end an add-on. It works until the date already paid for.
+
+  Add-ons bought before monthly billing started stay free. They are listed as "Already paid, no monthly charge".
 
 ---
 
@@ -1004,7 +1045,8 @@ Add-on prices come from your plan. Admins can buy extra mailbox seats or extra s
 The lifecycle job runs periodically and demotes the service state based on billing. Super‑admins can also:
 
 - **Suspend** a domain manually (overrides automatic state)
-- **Reactivate** a domain (clears suspension)
+- **Reactivate** a domain (keeps it active, whatever the plan says)
+- **Return to automatic**, so the service follows the plan again
 - **Extend grace** by 1–90 days (adds to `graceExtensionUntil`)
 
 These actions appear in the domain actions menu per domain in **Dashboard → Admin → Email Control**.
@@ -1013,16 +1055,25 @@ These actions appear in the domain actions menu per domain in **Dashboard → Ad
 
 ---
 
-## 10. Troubleshooting
+## 10. Locked mailboxes
+
+If a mailbox suddenly sends far too much mail, eEdu locks it, because its password was probably stolen. It is shown as **Locked**. Mail is kept, but the institute cannot unlock it. Change the password, then contact support. A super-admin can unlock it from **Email Control**.
+
+The whole domain can be locked in the same way. Renewing the plan does not open a locked domain.
+
+---
+
+## 11. Troubleshooting
 
 | Symptom | What to check |
 | -------- | ------------ |
 | Status stays **PENDING DNS** | One or more of MX/SPF/DKIM/DMARC is missing or still propagating. Click **Verify DNS** again |
 | Domain shows **ACTIVE** but can't send | Service may be in **GRACE**. Check **Dashboard → Communication → Email** for the service banner |
-| "Mailbox limit reached" | Delete unused mailboxes or purchase extra seats via **Admin → Email → Add-ons** |
-| "Storage quota fully allocated" | Lower quotas on existing mailboxes or purchase extra storage |
+| "Mailbox limit reached" | Delete unused mailboxes or ask the institute owner to add more (see section 8) |
+| "Storage quota fully allocated" | Give existing mailboxes less, or ask the institute owner to add storage |
 | Domain shows **SUSPENDED** | Subscription overdue > grace period or manual suspend applied. Renew, or ask an admin to reactivate |
-| Add‑on purchase fails | Insufficient wallet balance or plan doesn't allow add‑ons (price must be > 0) |
+| **Sync failed** | The mail server has not taken your new limits. Click **Retry**; eEdu also keeps trying |
+| Add-ons cannot be bought | The plan is unpaid, has no email add-ons, or no domain is connected. The page tells you which |
 
 Super-admins can monitor all institute domains under **Dashboard → Admin → Operations → Email Control**, where service state, override flags, and grace ends are displayed per domain.
 
@@ -1030,7 +1081,7 @@ Super-admins can monitor all institute domains under **Dashboard → Admin → O
 
 ## Library & Book Issues
 
-Source: https://docs.eedu.bd/en/docs/school-operations/library-and-book-issues
+Source: https://docs.eedu.bd/docs/school-operations/library-and-book-issues
 
 Manage the book catalog, issue and return books, track fines, and handle reservations.
 
@@ -1081,11 +1132,11 @@ When a book is out of stock, open its **actions → Reserve** and pick a student
 | Fine wrong        | Adjust borrow days / fine per day on the book |
 | Reservation stuck | Cancel and re-create                          |
 
-Next: **[Student & Parent Portal](https://docs.eedu.bd/en/docs/student-and-parent-portal)**.
+Next: **[Student & Parent Portal](https://docs.eedu.bd/docs/student-and-parent-portal)**.
 
 ## My Space, Leave & Performance
 
-Source: https://docs.eedu.bd/en/docs/school-operations/my-space-leave-and-performance
+Source: https://docs.eedu.bd/docs/school-operations/my-space-leave-and-performance
 
 What teachers do themselves in My Space, how leave requests are raised and approved, and how staff performance reviews work.
 
@@ -1108,7 +1159,7 @@ Teachers do not need admin access for their own records. **My Space** is their s
 | **Classes / Students / Homework / Exam Duties** | What they teach and what they have set           |
 | **Performance**                                 | Their approved review, read-only                 |
 
-Use the **tabs on this page**. A teacher with no linked teacher profile sees _No teacher profile_. An admin must link the account first in [Add Teachers & Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions).
+Use the **tabs on this page**. A teacher with no linked teacher profile sees _No teacher profile_. An admin must link the account first in [Add Teachers & Permissions](https://docs.eedu.bd/docs/school-operations/add-teachers-and-permissions).
 
 ---
 
@@ -1164,15 +1215,15 @@ Appraisals are created and approved by the institute owner or an admin with **Pe
 | Problem                   | Fix                                                                                                                      |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | “No teacher profile”      | Link the staff account to a teacher record                                                                               |
-| Leave button does nothing | Missing **Leave** permission. See [Add Teachers & Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions) |
+| Leave button does nothing | Missing **Leave** permission. See [Add Teachers & Permissions](https://docs.eedu.bd/docs/school-operations/add-teachers-and-permissions) |
 | Balance wrong             | Check [Leave Quota](#4-set-leave-quotas). Entitled days may be unset                                                     |
 | Performance tab empty     | The review is still in **Draft**. It appears once approved                                                              |
 
-Next: **[Reports & Analytics](https://docs.eedu.bd/en/docs/school-operations/reports-and-analytics)**.
+Next: **[Reports & Analytics](https://docs.eedu.bd/docs/school-operations/reports-and-analytics)**.
 
 ## Payroll, Salary & Loans
 
-Source: https://docs.eedu.bd/en/docs/school-operations/payroll-and-salary
+Source: https://docs.eedu.bd/docs/school-operations/payroll-and-salary
 
 Set salary structures, run monthly payroll, generate payslips, and manage advances and loans.
 
@@ -1219,7 +1270,7 @@ Payroll is a money action. Double-check the month and adjustments before **Bulk 
 
 ## 5. Leave quota
 
-`Dashboard → Teachers → Leave Quota` → set each person's yearly entitlement. Approved leave draws from this; anything beyond the paid quota is unpaid. See [Teachers & Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions).
+`Dashboard → Teachers → Leave Quota` → set each person's yearly entitlement. Approved leave draws from this; anything beyond the paid quota is unpaid. See [Teachers & Permissions](https://docs.eedu.bd/docs/school-operations/add-teachers-and-permissions).
 
 ## Troubleshooting
 
@@ -1229,11 +1280,11 @@ Payroll is a money action. Double-check the month and adjustments before **Bulk 
 | No payslip for staff | Month not marked paid, or no My Space access |
 | Loan not deducting | Loan inactive or start month not reached |
 
-Next: **[My Space, Leave & Performance](https://docs.eedu.bd/en/docs/school-operations/my-space-leave-and-performance)**.
+Next: **[My Space, Leave & Performance](https://docs.eedu.bd/docs/school-operations/my-space-leave-and-performance)**.
 
 ## Reports & Analytics
 
-Source: https://docs.eedu.bd/en/docs/school-operations/reports-and-analytics
+Source: https://docs.eedu.bd/docs/school-operations/reports-and-analytics
 
 Track collection rate, outstanding dues and attendance across the institute, and export the numbers you need.
 
@@ -1298,11 +1349,11 @@ It is read-only and reflects published data only.
 | Student can't see analytics | Results/attendance not published yet                   |
 | Need it in Excel            | **Export CSV** on the Financial tab and the Due list   |
 
-Next: **[Library & Book Issues](https://docs.eedu.bd/en/docs/school-operations/library-and-book-issues)**.
+Next: **[Library & Book Issues](https://docs.eedu.bd/docs/school-operations/library-and-book-issues)**.
 
 ## Transport & Hostel
 
-Source: https://docs.eedu.bd/en/docs/school-operations/transport-and-hostel
+Source: https://docs.eedu.bd/docs/school-operations/transport-and-hostel
 
 Set up bus routes, vehicles and drivers, hostel rooms, and subscribe students to either with its monthly fee.
 
@@ -1362,7 +1413,7 @@ Each room shows how many beds are left, so you can see availability before subsc
 
 `Dashboard → Hostel → Subscriptions` → **Add subscription** → student, hostel, room, monthly fee → save. Bill it as a **Hostel** fee head.
 
-Transport and hostel fees can both be generated monthly from a [fee template](https://docs.eedu.bd/en/docs/school-operations/fee-collection-and-receipts) instead of by hand.
+Transport and hostel fees can both be generated monthly from a [fee template](https://docs.eedu.bd/docs/school-operations/fee-collection-and-receipts) instead of by hand.
 
 ---
 
@@ -1377,13 +1428,13 @@ Every tab in Transport and Hostel has **Import spreadsheet** and **Export CSV** 
 | Fee typed twice on subscriptions | Set it on the **route** / **hostel** first. Subscriptions inherit it                                      |
 | Room shows no beds left          | Raise capacity, or free a seat by removing a subscription                                                  |
 | Student not billed               | A subscription alone does not bill. Add the fee head or a template                                        |
-| Menu missing                     | Transport & Hostel are gated by plan. See [Plans & Billing](https://docs.eedu.bd/en/docs/school-operations/billing-and-plans) |
+| Menu missing                     | Transport & Hostel are gated by plan. See [Plans & Billing](https://docs.eedu.bd/docs/school-operations/billing-and-plans) |
 
-Next: **[Payroll, Salary & Loans](https://docs.eedu.bd/en/docs/school-operations/payroll-and-salary)**.
+Next: **[Payroll, Salary & Loans](https://docs.eedu.bd/docs/school-operations/payroll-and-salary)**.
 
 ## Student & Parent Portal
 
-Source: https://docs.eedu.bd/en/docs/student-and-parent-portal
+Source: https://docs.eedu.bd/docs/student-and-parent-portal
 
 What students and guardians can do — attendance, timetable, homework, results, online fees and leave.
 
@@ -1432,7 +1483,7 @@ A guardian follows **one or more children** from a single login. Use the **child
 3. Complete payment on the gateway page.
 4. The fee turns **Paid** and a **QR receipt** is created automatically.
 
-If a payment is interrupted, don't pay twice. Check **Payment History** after a few minutes. See [payment issues](https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues).
+If a payment is interrupted, don't pay twice. Check **Payment History** after a few minutes. See [payment issues](https://docs.eedu.bd/docs/troubleshooting/payment-and-receipt-issues).
 
 ---
 
@@ -1456,11 +1507,11 @@ If a payment is interrupted, don't pay twice. Check **Payment History** after a 
 | No **Pay Online** | School hasn't enabled online payment |
 | Wrong name/class | Contact the school office |
 
-Next: **[Attendance: Logs Won't Sync or Look Wrong](https://docs.eedu.bd/en/docs/troubleshooting/attendance-sync-issues)**.
+Next: **[Attendance: Logs Won't Sync or Look Wrong](https://docs.eedu.bd/docs/troubleshooting/attendance-sync-issues)**.
 
 ## Attendance: Logs Won't Sync or Look Wrong
 
-Source: https://docs.eedu.bd/en/docs/troubleshooting/attendance-sync-issues
+Source: https://docs.eedu.bd/docs/troubleshooting/attendance-sync-issues
 
 Fix punches that never arrive, arrive late, or land on the wrong day or person.
 
@@ -1498,17 +1549,17 @@ If someone punched but shows absent, follow the sections in order.
 
 ## 4. Punches show "Error"
 
-The device user ID doesn't match anyone: note the ID, compare with the student's admission no. / teacher's employee ID, then fix the mapping or re-enroll. Errors never create fake absences. See [User ID mapping](https://docs.eedu.bd/en/docs/hardware-guide/user-id-mapping).
+The device user ID doesn't match anyone: note the ID, compare with the student's admission no. / teacher's employee ID, then fix the mapping or re-enroll. Errors never create fake absences. See [User ID mapping](https://docs.eedu.bd/docs/hardware-guide/user-id-mapping).
 
 ---
 
 ## 5. Nothing arrived (device side)
 
-Check push mode, server `api.eedu.bd` / port 443, the secret key, whether the device supports [eEdu's signed push](https://docs.eedu.bd/en/docs/hardware-guide/device-cloud-config), internet, and the clock (institute time zone, `Asia/Dhaka`).
+Check push mode, server `api.eedu.bd` / port 443, the secret key, whether the device supports [eEdu's signed push](https://docs.eedu.bd/docs/hardware-guide/device-cloud-config), internet, and the clock (institute time zone, `Asia/Dhaka`).
 
 Requests rejected with a wrong key, a bad signature or a malformed time are **not stored**, so they never appear in Punch Logs. If the device shows nothing here, check the device's own push/error log.
 
-Full walkthrough: [Device offline & sync](https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting). After the network returns, wait a few minutes. The device buffers and re-sends.
+Full walkthrough: [Device offline & sync](https://docs.eedu.bd/docs/hardware-guide/offline-and-sync-troubleshooting). After the network returns, wait a few minutes. The device buffers and re-sends.
 
 ---
 
@@ -1522,17 +1573,17 @@ Open that day's register and mark individuals (within the back-date limit, usual
 
 | Symptom | Do first |
 | --- | --- |
-| Nothing in Punch Logs | [Device offline & sync](https://docs.eedu.bd/en/docs/hardware-guide/offline-and-sync-troubleshooting): network, push mode, key, clock |
+| Nothing in Punch Logs | [Device offline & sync](https://docs.eedu.bd/docs/hardware-guide/offline-and-sync-troubleshooting): network, push mode, key, clock |
 | Punch here, register empty | Wrong class/shift/date |
 | "Late" not "Present" | Late-cutoff settings |
 | Error status | User ID mapping |
 | Absent looks wrong | Enrollment / academic year / approved leave |
 
-Next: **[Payments & Receipt Verification](https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues)**.
+Next: **[Payments & Receipt Verification](https://docs.eedu.bd/docs/troubleshooting/payment-and-receipt-issues)**.
 
 ## Frequently Asked Questions
 
-Source: https://docs.eedu.bd/en/docs/troubleshooting/faq
+Source: https://docs.eedu.bd/docs/troubleshooting/faq
 
 Short answers to the questions every school office asks about eEdu.
 
@@ -1544,23 +1595,23 @@ Quick answers. Where a topic has a full guide, the link is bold.
 
 **One login for several schools?** Yes. Use the **workspace switcher** in the dashboard. Permissions are separate per school.
 
-**A teacher can't see a menu?** Their permission is **Read/Off**. The **owner** widens it in `Dashboard → Account → Members`. Only owners approve leave and run salary. See [Teachers & Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions).
+**A teacher can't see a menu?** Their permission is **Read/Off**. The **owner** widens it in `Dashboard → Account → Members`. Only owners approve leave and run salary. See [Teachers & Permissions](https://docs.eedu.bd/docs/school-operations/add-teachers-and-permissions).
 
 **Invitation expired?** Open the teacher → **Dashboard access** → send a new invite.
 
 **Who is the owner?** Whoever registered the institute. The owner is the only one who manages team, subscription and publishing.
 
-**Can I try eEdu before signing up?** Yes. Open the **[live demo](https://demo.eedu.bd)** and pick a role. No login needed; sample data resets every 6 hours. See [Live Demo](https://docs.eedu.bd/en/docs/live-demo).
+**Can I try eEdu before signing up?** Yes. Open the **[live demo](https://demo.eedu.bd)** and pick a role. No login needed; sample data resets every 6 hours. See [Live Demo](https://docs.eedu.bd/docs/live-demo).
 
 ---
 
 ## Attendance & devices
 
-**Punches arrive but nothing shows?** Check the device's **Punch Logs**. A **Processed** row should appear within minutes. If not, see [Logs won't sync](https://docs.eedu.bd/en/docs/troubleshooting/attendance-sync-issues).
+**Punches arrive but nothing shows?** Check the device's **Punch Logs**. A **Processed** row should appear within minutes. If not, see [Logs won't sync](https://docs.eedu.bd/docs/troubleshooting/attendance-sync-issues).
 
-**Punches show "Error"?** The user ID isn't matched. Fix the [mapping](https://docs.eedu.bd/en/docs/hardware-guide/user-id-mapping).
+**Punches show "Error"?** The user ID isn't matched. Fix the [mapping](https://docs.eedu.bd/docs/hardware-guide/user-id-mapping).
 
-**Wrong day/time?** Set the device to **Asia/Dhaka** with NTP on. See [Device setup](https://docs.eedu.bd/en/docs/hardware-guide/device-cloud-config).
+**Wrong day/time?** Set the device to **Asia/Dhaka** with NTP on. See [Device setup](https://docs.eedu.bd/docs/hardware-guide/device-cloud-config).
 
 **Absence looks wrong?** Check the student is enrolled, the class matches the device, and any **approved leave** is recorded (leave shows **On Leave**, not absent).
 
@@ -1568,9 +1619,9 @@ Quick answers. Where a topic has a full guide, the link is bold.
 
 ## Fees & payments
 
-**How do parents pay online?** Connect a gateway first, then enable online payment. Money goes to **your own** bKash/Nagad account. See [Fee Collection](https://docs.eedu.bd/en/docs/school-operations/fee-collection-and-receipts).
+**How do parents pay online?** Connect a gateway first, then enable online payment. Money goes to **your own** bKash/Nagad account. See [Fee Collection](https://docs.eedu.bd/docs/school-operations/fee-collection-and-receipts).
 
-**Payment stuck on Pending?** Click **Check / Verify Payment**. See [payment issues](https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues).
+**Payment stuck on Pending?** Click **Check / Verify Payment**. See [payment issues](https://docs.eedu.bd/docs/troubleshooting/payment-and-receipt-issues).
 
 **How do I verify a receipt?** Scan its QR. The public page shows **Verified**; an altered receipt says "may be forged".
 
@@ -1582,7 +1633,7 @@ Quick answers. Where a topic has a full guide, the link is bold.
 
 ## Exams & results
 
-**GPA 0.00 despite passing most subjects?** One failed subject (F) fails the whole result (Board rule). Check the tabulation sheet. See [Exams & Results](https://docs.eedu.bd/en/docs/school-operations/exams-marks-and-results).
+**GPA 0.00 despite passing most subjects?** One failed subject (F) fails the whole result (Board rule). Check the tabulation sheet. See [Exams & Results](https://docs.eedu.bd/docs/school-operations/exams-marks-and-results).
 
 **Change a mark after publishing?** Yes: **unpublish** → correct → **republish**.
 
@@ -1592,9 +1643,9 @@ Quick answers. Where a topic has a full guide, the link is bold.
 
 ## Website & domain
 
-**Domain stuck on Pending?** Usually a missing/mistyped TXT record. Copy it exactly, then **Verify**. See [Connect Your Domain](https://docs.eedu.bd/en/docs/website-and-domain/connect-your-domain).
+**Domain stuck on Pending?** Usually a missing/mistyped TXT record. Copy it exactly, then **Verify**. See [Connect Your Domain](https://docs.eedu.bd/docs/website-and-domain/connect-your-domain).
 
-**Renew SSL myself?** No. It's free and automatic as long as you keep the TXT records. See [SSL & Verification](https://docs.eedu.bd/en/docs/website-and-domain/ssl-and-verification).
+**Renew SSL myself?** No. It's free and automatic as long as you keep the TXT records. See [SSL & Verification](https://docs.eedu.bd/docs/website-and-domain/ssl-and-verification).
 
 **Own domain and free subdomain together?** Yes, both serve the same site.
 
@@ -1614,15 +1665,15 @@ Quick answers. Where a topic has a full guide, the link is bold.
 
 ## Still stuck?
 
-- Re-read the matching guide from the [Home page](https://docs.eedu.bd/en/docs).
+- Re-read the matching guide from the [Home page](https://docs.eedu.bd/docs).
 - Open a ticket at `Dashboard → Communication → Support` → **New Request** (subject, category, priority, message, up to 2 attachments) and follow it under **Open / In Progress / Resolved**.
 - For payment issues, include the gateway **payment reference**.
 
-Next: **[Home Page](https://docs.eedu.bd/en/docs)**.
+Next: **[Home Page](https://docs.eedu.bd/docs)**.
 
 ## Payments & Receipt Verification
 
-Source: https://docs.eedu.bd/en/docs/troubleshooting/payment-and-receipt-issues
+Source: https://docs.eedu.bd/docs/troubleshooting/payment-and-receipt-issues
 
 Check payment status, settle stuck payments, and verify receipts by QR or number.
 
@@ -1675,11 +1726,11 @@ Usually normal and self-resolving:
 | Reprint a receipt | Search → Print |
 | Fix a wrong collection | Void, then re-collect |
 
-Next: **[Frequently Asked Questions](https://docs.eedu.bd/en/docs/troubleshooting/faq)**.
+Next: **[Frequently Asked Questions](https://docs.eedu.bd/docs/troubleshooting/faq)**.
 
 ## Build Your School Website
 
-Source: https://docs.eedu.bd/en/docs/website-and-domain/build-your-website
+Source: https://docs.eedu.bd/docs/website-and-domain/build-your-website
 
 Pick a template, edit pages, publish notices and admissions, then launch on your own domain.
 
@@ -1704,7 +1755,7 @@ Every institute has a public site at `yourschool.eedu.bd`. You build it from **`
 
 ## 5. Put it on your domain
 
-When ready, connect a custom domain: **`Dashboard → Website → Domain`** → follow [Connect Your Domain](https://docs.eedu.bd/en/docs/website-and-domain/connect-your-domain).
+When ready, connect a custom domain: **`Dashboard → Website → Domain`** → follow [Connect Your Domain](https://docs.eedu.bd/docs/website-and-domain/connect-your-domain).
 
 ---
 
@@ -1715,13 +1766,13 @@ When ready, connect a custom domain: **`Dashboard → Website → Domain`** → 
 | Changes not showing | Click **Publish**, then hard-refresh |
 | A section is empty | It needs published data (notice, result, routine) |
 | Admission form missing | Enable the Admission section (may need a plan) |
-| Domain not working | See [SSL & verification](https://docs.eedu.bd/en/docs/website-and-domain/ssl-and-verification) |
+| Domain not working | See [SSL & verification](https://docs.eedu.bd/docs/website-and-domain/ssl-and-verification) |
 
-Next: **[Add Teachers & Set Permissions](https://docs.eedu.bd/en/docs/school-operations/add-teachers-and-permissions)**.
+Next: **[Add Teachers & Set Permissions](https://docs.eedu.bd/docs/school-operations/add-teachers-and-permissions)**.
 
 ## Connect Your Own Domain
 
-Source: https://docs.eedu.bd/en/docs/website-and-domain/connect-your-domain
+Source: https://docs.eedu.bd/docs/website-and-domain/connect-your-domain
 
 Point your domain at eEdu with a CNAME and two TXT records — no static IP or server needed.
 
@@ -1729,11 +1780,11 @@ Your site already runs at `yourschool.eedu.bd`. This guide puts it on **your own
 
 Don't delete the TXT records after launch. They renew your free SSL certificate automatically.
 
-Next: **[Free SSL & Connection Verification](https://docs.eedu.bd/en/docs/website-and-domain/ssl-and-verification)**.
+Next: **[Free SSL & Connection Verification](https://docs.eedu.bd/docs/website-and-domain/ssl-and-verification)**.
 
 ## Free SSL & Connection Verification
 
-Source: https://docs.eedu.bd/en/docs/website-and-domain/ssl-and-verification
+Source: https://docs.eedu.bd/docs/website-and-domain/ssl-and-verification
 
 How eEdu issues a free HTTPS certificate and verifies your domain is connected correctly.
 
@@ -1743,7 +1794,7 @@ When you connect a custom domain, eEdu issues a **free SSL certificate** automat
 
 ## How it works
 
-1. You add the **CNAME** and **TXT** records (see [Connect Your Domain](https://docs.eedu.bd/en/docs/website-and-domain/connect-your-domain)).
+1. You add the **CNAME** and **TXT** records (see [Connect Your Domain](https://docs.eedu.bd/docs/website-and-domain/connect-your-domain)).
 2. eEdu verifies ownership and the two `_acme-challenge` / `_cf-custom-hostname` records.
 3. A certificate is issued and **renews itself** as long as the TXT records stay in place.
 
@@ -1791,4 +1842,4 @@ still required.
 
 ---
 
-Next: **[Build Your School Website](https://docs.eedu.bd/en/docs/website-and-domain/build-your-website)**.
+Next: **[Build Your School Website](https://docs.eedu.bd/docs/website-and-domain/build-your-website)**.

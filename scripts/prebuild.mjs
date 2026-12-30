@@ -89,7 +89,7 @@ function buildSearchIndex() {
       const { frontmatter, body } = stripFrontmatter(mdx);
       const { title, description } = parseFrontmatter(frontmatter);
       const slug = slugFromPath(file, lang);
-      const url = `/${lang}/docs${slug ? `/${slug}` : ""}`;
+      const url = `/docs${slug ? `/${slug}` : ""}`;
 
       indexes.push({
         title: title ?? slug.split("/").pop() ?? lang,
@@ -103,7 +103,7 @@ function buildSearchIndex() {
   }
 
   const search = createI18nSearchAPI("simple", {
-    i18n: { languages: LANGUAGES, defaultLanguage: "en" },
+    i18n: { languages: LANGUAGES, defaultLanguage: "bn" },
     indexes,
   });
 
@@ -116,14 +116,14 @@ function toMarkdown(body) {
     .replace(/^(import|export) .*$/gm, "")
     .replace(/<[A-Z][\s\S]*?\/>/g, "")
     .replace(/<\/?[A-Z][^>]*>/g, "")
-    .replace(/\]\((\/(?:en|bn)\/docs[^)]*)\)/g, (_, path) => `](${SITE_URL}${path})`)
+    .replace(/\]\((\/docs[^)]*)\)/g, (_, path) => `](${SITE_URL}${path})`)
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
 
 const LLMS_INTRO = `# eEdu.bd Help Center
 
-> Official step-by-step documentation for eEdu.bd, the school management platform for schools, colleges, madrasas and coaching centres in Bangladesh. It covers biometric/RFID attendance devices, daily school operations (students, teachers, attendance, exams and results, fees and receipts, payroll, library, transport and hostel), institute websites and custom domains, the student and parent portal, and troubleshooting. Every guide exists in English (/en/docs) and Bengali (/bn/docs).
+> Official step-by-step documentation for eEdu.bd, the school management platform for schools, colleges, madrasas and coaching centres in Bangladesh. It covers biometric/RFID attendance devices, daily school operations (students, teachers, attendance, exams and results, fees and receipts, payroll, library, transport and hostel), institute websites and custom domains, the student and parent portal, and troubleshooting. Every guide exists in Bengali and English at the same address: it opens in Bengali unless the reader has chosen English.
 
 Product site: https://eedu.bd (pricing: https://eedu.bd/pricing, FAQ: https://eedu.bd/faq). Support: support@eedu.bd, +880 9696-600240.`;
 
@@ -157,9 +157,6 @@ function buildLlmsTxt(pages) {
     "## Optional",
     "",
     `- [Full text of every English guide](${SITE_URL}/llms-full.txt): all guides in one Markdown file.`,
-    ...pages
-      .filter((p) => p.lang === "bn")
-      .map((p) => `- [${p.title}](${SITE_URL}${p.url})${p.description ? `: ${p.description}` : ""}`),
     "",
   );
   return out.join("\n");
@@ -181,12 +178,12 @@ const manifest = JSON.stringify(
     short_name: "eEdu.bd",
     description:
       "Step-by-step help for eEdu.bd — connect biometric devices, run attendance, collect fees, manage exams, payroll, and your school website.",
-    start_url: "/en/docs",
+    start_url: "/docs",
     scope: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#0f172a",
-    lang: "en-BD",
+    lang: "bn-BD",
     categories: ["education", "business", "reference"],
     icons: [
       { src: "/icon.png", sizes: "512x512", type: "image/png" },
@@ -197,17 +194,6 @@ const manifest = JSON.stringify(
   null,
   2,
 );
-
-const redirects = `/  /en/docs  301
-/docs  /en/docs  301
-/en  /en/docs  301
-/bn  /bn/docs  301
-/en/docs/  /en/docs  301
-/bn/docs/  /bn/docs  301
-/en/docs/*/  /en/docs/:splat  301
-/bn/docs/*/  /bn/docs/:splat  301
-/docs/*  /en/docs/:splat  301
-`;
 
 const headers = `/_next/static/media/*.woff2
   X-Robots-Tag: noindex
@@ -237,7 +223,7 @@ function collectPages() {
       pages.push({
         lang,
         slug,
-        url: `/${lang}/docs${slug ? `/${slug}` : ""}`,
+        url: `/docs${slug ? `/${slug}` : ""}`,
         title: title ?? (slug.split("/").pop() || ROOT_TITLES[lang]),
         description,
         body,
@@ -255,13 +241,12 @@ async function main() {
 
   const pages = collectPages();
   writeFileSync(join(PUBLIC_DIR, "manifest.webmanifest"), manifest);
-  writeFileSync(join(PUBLIC_DIR, "_redirects"), redirects);
   writeFileSync(join(PUBLIC_DIR, "_headers"), headers);
   writeFileSync(join(PUBLIC_DIR, "llms.txt"), buildLlmsTxt(pages));
   writeFileSync(join(PUBLIC_DIR, "llms-full.txt"), buildLlmsFullTxt(pages));
 
   console.log(
-    `[prebuild] wrote search-index.json (${pages.length} pages), llms.txt, llms-full.txt, manifest.webmanifest, _redirects, _headers`,
+    `[prebuild] wrote search-index.json (${pages.length} pages), llms.txt, llms-full.txt, manifest.webmanifest, _headers`,
   );
 }
 

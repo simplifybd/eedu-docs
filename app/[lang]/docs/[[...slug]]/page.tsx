@@ -11,7 +11,7 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
-import { getPageMarkdownUrl, gitConfig, siteUrl } from '@/lib/shared';
+import { docsRoute, getPageMarkdownUrl, gitConfig, siteUrl } from '@/lib/shared';
 import {
   DOCS_WEBSITE_ID,
   docsMetadata,
@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
   const pageUrl = `${siteUrl}${page.url}`;
 
   const breadcrumbs = [
-    { name: lang === 'bn' ? 'হেল্প সেন্টার' : 'Help Center', url: `${siteUrl}/${lang}/docs` },
+    { name: lang === 'bn' ? 'হেল্প সেন্টার' : 'Help Center', url: `${siteUrl}${docsRoute}` },
     ...page.slugs.map((_, i) => {
       const crumb = source.getPage(page.slugs.slice(0, i + 1), lang);
       return crumb
@@ -110,21 +110,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) notFound();
 
   const path = page.url;
-  const restPath = page.slugs.length
-    ? `/docs/${page.slugs.join('/')}`
-    : '/docs';
 
   return {
     title: page.data.title,
     description: page.data.description,
-    alternates: {
-      canonical: path,
-      languages: {
-        en: `${siteUrl}/en${restPath}`,
-        bn: `${siteUrl}/bn${restPath}`,
-        'x-default': `${siteUrl}/en${restPath}`,
-      },
-    },
+    alternates: { canonical: path },
     openGraph: {
       ...docsMetadata.openGraph,
       type: 'article',

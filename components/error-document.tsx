@@ -48,7 +48,7 @@ export function ErrorDocument({ error, retry }: ErrorDocumentProps) {
             Try again / আবার চেষ্টা করুন
           </button>
           <Link
-            href="/en/docs"
+            href="/docs"
             className="rounded-lg border border-fd-border px-4 py-2 text-sm font-medium transition hover:bg-fd-accent hover:text-fd-accent-foreground"
           >
             Docs home

@@ -16,7 +16,7 @@ export default async function Layout({
   return (
     <DocsLayout
       tree={source.getPageTree(lang)}
-      {...baseOptions(lang)}
+      {...baseOptions()}
       sidebar={sidebarChrome}
     >
       {children}
